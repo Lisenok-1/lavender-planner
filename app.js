@@ -62,7 +62,21 @@ function renderMiniCalendar(){
   }
   $("miniDays").innerHTML=out;
 }
-function renderWeekStrip(){let d=new Date(selected+"T12:00:00");d.setDate(d.getDate()-((d.getDay()+6)%7));let out="";for(let i=0;i<7;i++){let x=new Date(d);x.setDate(d.getDate()+i);let key=x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"),count=tasks.filter(t=>t.date===key).length,wd=["Вс","Пн","Вт","Ср","Чт","Пт","Сб"][x.getDay()],word=count===1?"задача":count>=2&&count<=4?"задачи":"задач";out+='<button class="week-day '+(key===selected?"selected":"")+'" data-week-date="'+key+'"><span class="weekday">'+wd+'</span><strong class="day-number">'+x.getDate()+'</strong><span class="day-count">'+count+" "+word+"</span></button>"}$("weekStrip").innerHTML=out}
+function renderWeekStrip(){
+  const base=new Date(selected+"T12:00:00");
+  base.setDate(base.getDate()-((base.getDay()+6)%7));
+  const names=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
+  let out="";
+  for(let i=0;i<7;i++){
+    const d=new Date(base);d.setDate(base.getDate()+i);
+    const key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    const count=tasks.filter(t=>t.date===key).length;
+    const word=count===1?"задача":count>=2&&count<=4?"задачи":"задач";
+    out+='<button type="button" class="week-day '+(key===selected?"selected":"")+'" data-week-date="'+key+'"><span class="weekday">'+names[i]+'</span><strong class="day-number">'+d.getDate()+'</strong><span class="day-count">'+count+' '+word+'</span></button>';
+  }
+  $("weekStrip").innerHTML=out;
+  $("weekStrip").style.display="grid";
+}
 function renderTasks(){renderWeekStrip();let all=tasks.filter(t=>t.date===selected),f=$("filter").value,shown=all.filter(t=>f==="all"||(f==="done"?t.done:!t.done));$("taskList").innerHTML=shown.length?shown.map(taskHTML).join():'<p class="muted" style="text-align:center;padding:20px">На этот день задач нет 🌷</p>';$("dateLabel").textContent=nice(selected)}
 function openForm(t){editing=t?.id||null;$("formTitle").textContent=t?"Изменить задачу":"Новая задача";$("title").value=t?.title||"";$("date").value=t?.date||selected;$("time").value=t?.time||"";$("priority").value=t?.priority||"Обычный";$("note").value=t?.note||"";$("reminder").checked=!!t?.reminder;$("taskForm").hidden=false;$("title").focus()}
 async function taskSubmit(e){e.preventDefault();let p={title:$("title").value.trim(),date:$("date").value,time:$("time").value||null,subject:null,priority:$("priority").value,note:$("note").value,reminder:$("reminder").checked,done:editing?(tasks.find(t=>t.id===editing)?.done||false):false};if(!p.title||!p.date)return;if(await save("planner_tasks",p,editing)){$("taskForm").hidden=true;selected=p.date;editing=null;await refreshTasks();toast("Задача сохранена 💜");if(p.reminder)remind(p)}}
@@ -82,7 +96,7 @@ async function finish(){stop();if(mode==="work"){let {error}=await db.from("plan
 function bind(){
   document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>page(b.dataset.page));
   document.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>setTheme(b.dataset.theme));
-  $("add").onclick=()=>{const panel=$("taskMiniCalendar");panel.hidden=!panel.hidden;if(!panel.hidden){miniMonth=new Date(selected+"T12:00:00");renderMiniCalendar()}};
+  $("add").onclick=e=>{e.stopPropagation();const panel=$("taskMiniCalendar");panel.hidden=!panel.hidden;if(!panel.hidden){miniMonth=new Date(selected+"T12:00:00");renderMiniCalendar()}};
   $("miniPrev").onclick=()=>{miniMonth.setMonth(miniMonth.getMonth()-1);renderMiniCalendar()};
   $("miniNext").onclick=()=>{miniMonth.setMonth(miniMonth.getMonth()+1);renderMiniCalendar()};
   $("miniDays").onclick=e=>{const b=e.target.closest("[data-mini-date]");if(!b)return;selected=b.dataset.miniDate;$("taskMiniCalendar").hidden=true;renderTasks()};
