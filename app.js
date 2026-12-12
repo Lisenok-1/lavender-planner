@@ -1,6 +1,6 @@
 // Публичные параметры Supabase. Не вставляйте сюда Secret/service_role key.
-const URL="https://pcaydqqqegnwnzqnhqbl.supabase.co", KEY="sb_publishable_ipT9mQ-PhyiKRKQ0csHaPA_f4UG7mgC";
-const db=window.supabase.createClient(URL,KEY),$=id=>document.getElementById(id);
+const SUPABASE_URL="https://pcaydqqqegnwnzqnhqbl.supabase.co", KEY="sb_publishable_ipT9mQ-PhyiKRKQ0csHaPA_f4UG7mgC";
+const db=window.supabase.createClient(SUPABASE_URL,KEY),$=id=>document.getElementById(id);
 const today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 const shift=(s,n)=>{let d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 const nice=s=>new Date(s+"T12:00:00").toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"});
