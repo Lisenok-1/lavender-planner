@@ -280,3 +280,42 @@ body{background:var(--bg);font-family:"Comic Neue","Trebuchet MS",system-ui,sans
  .bottom-nav .nav-item span,.bottom-nav .nav-item svg{font-size:21px!important;width:21px!important;height:21px!important}
  .bottom-nav .nav-item small{font-size:9px!important}
 }
+
+
+/* Mobile alignment and comfortable task action targets */
+@media(max-width:600px){
+  .tasks-heading{display:flex!important;align-items:center!important;gap:10px!important;min-height:40px!important;margin-bottom:18px!important}
+  .tasks-heading h2{margin:0 auto 0 0!important;line-height:1!important;align-self:center!important}
+  .tasks-heading .plus-shortcut,.tasks-heading .calendar-shortcut{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;
+    padding:0!important;margin:0!important;flex:0 0 34px!important;align-self:center!important;
+  }
+  .tasks-heading .plus-shortcut svg,.tasks-heading .calendar-shortcut svg{
+    display:block!important;width:26px!important;height:26px!important;max-width:26px!important;max-height:26px!important;
+  }
+  #taskList .task{display:flex!important;align-items:center!important;gap:8px!important}
+  #taskList .taskactions{display:flex!important;align-items:center!important;gap:3px!important;flex:0 0 auto!important}
+  #taskList .taskactions button{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+    padding:0!important;font-size:17px!important;line-height:1!important;border-radius:10px!important;
+    touch-action:manipulation!important;
+  }
+  #taskList .task input[type="checkbox"]{
+    appearance:none!important;-webkit-appearance:none!important;
+    width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;
+    flex:0 0 22px!important;border-radius:50%!important;position:relative!important;
+    background:transparent!important;border:1.6px solid var(--accent)!important;
+    box-shadow:none!important;margin:0 2px 0 0!important;
+  }
+  #taskList .task input[type="checkbox"]:checked{
+    background:var(--accent)!important;border-color:var(--accent)!important;
+  }
+  #taskList .task input[type="checkbox"]:checked::after{display:none!important;content:none!important}
+}
+@media(min-width:601px){
+  #taskList .taskactions button{min-width:34px;min-height:34px}
+  #taskList .task input[type="checkbox"]{border-radius:50%!important}
+  #taskList .task input[type="checkbox"]:checked::after{display:none!important;content:none!important}
+}
