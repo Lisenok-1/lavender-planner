@@ -77,7 +77,7 @@ function renderWeekStrip(){
   $("weekStrip").innerHTML=out;
   $("weekStrip").style.display="grid";
 }
-function renderTasks(){renderWeekStrip();let all=tasks.filter(t=>t.date===selected),f=$("filter").value,shown=all.filter(t=>f==="all"||(f==="done"?t.done:!t.done));$("taskList").innerHTML=shown.length?shown.map(taskHTML).join():'<p class="muted" style="text-align:center;padding:20px">На этот день задач нет 🌷</p>';$("dateLabel").textContent=nice(selected)}
+function renderTasks(){renderWeekStrip();let all=tasks.filter(t=>t.date===selected);$("taskList").innerHTML=all.length?all.map(taskHTML).join():'<p class="muted" style="text-align:center;padding:20px">На этот день задач нет</p>'}
 function openForm(t){editing=t?.id||null;$("formTitle").textContent=t?"Изменить задачу":"Новая задача";$("title").value=t?.title||"";$("date").value=t?.date||selected;$("time").value=t?.time||"";$("priority").value=t?.priority||"Обычный";$("note").value=t?.note||"";$("reminder").checked=!!t?.reminder;$("taskForm").hidden=false;$("title").focus()}
 async function taskSubmit(e){e.preventDefault();let p={title:$("title").value.trim(),date:$("date").value,time:$("time").value||null,subject:null,priority:$("priority").value,note:$("note").value,reminder:$("reminder").checked,done:editing?(tasks.find(t=>t.id===editing)?.done||false):false};if(!p.title||!p.date)return;if(await save("planner_tasks",p,editing)){$("taskForm").hidden=true;selected=p.date;editing=null;await refreshTasks();toast("Задача сохранена 💜");if(p.reminder)remind(p)}}
 function remind(t){if(!("Notification"in window))return;Notification.requestPermission().then(p=>{let ms=new Date(t.date+"T"+t.time).getTime()-Date.now();if(p==="granted"&&t.time&&t.date===today()&&ms>0&&ms<86400000)setTimeout(()=>new Notification("Напоминание: "+t.title),ms);else if(p!=="granted")toast("Разреши уведомления в браузере.")})}
@@ -96,7 +96,7 @@ async function finish(){stop();if(mode==="work"){let {error}=await db.from("plan
 function bind(){
   document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>page(b.dataset.page));
   document.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>setTheme(b.dataset.theme));
-  $("add").onclick=e=>{e.stopPropagation();const panel=$("taskMiniCalendar");panel.hidden=!panel.hidden;if(!panel.hidden){miniMonth=new Date(selected+"T12:00:00");renderMiniCalendar()}};
+  $("add").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();const panel=$("taskMiniCalendar");panel.hidden=!panel.hidden;if(!panel.hidden){miniMonth=new Date(selected+"T12:00:00");renderMiniCalendar()}});
   $("miniPrev").onclick=()=>{miniMonth.setMonth(miniMonth.getMonth()-1);renderMiniCalendar()};
   $("miniNext").onclick=()=>{miniMonth.setMonth(miniMonth.getMonth()+1);renderMiniCalendar()};
   $("miniDays").onclick=e=>{const b=e.target.closest("[data-mini-date]");if(!b)return;selected=b.dataset.miniDate;$("taskMiniCalendar").hidden=true;renderTasks()};
@@ -109,8 +109,6 @@ function bind(){
   $("taskForm").onsubmit=taskSubmit;
   $("taskList").onclick=taskAction;$("taskList").onchange=taskAction;
   $("dayTasks").onclick=taskAction;$("dayTasks").onchange=taskAction;
-  $("filter").onchange=renderTasks;
-  $("todayBtn").onclick=()=>{selected=today();renderTasks()};
   $("prev").onclick=()=>{month.setMonth(month.getMonth()-1);renderCalendar()};
   $("next").onclick=()=>{month.setMonth(month.getMonth()+1);renderCalendar()};
   $("days").onclick=e=>{let b=e.target.closest("[data-date]");if(b){calendarSelected=b.dataset.date;renderCalendar()}};
