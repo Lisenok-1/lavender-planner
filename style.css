@@ -218,3 +218,27 @@ body{background:var(--bg);font-family:"Comic Neue","Trebuchet MS",system-ui,sans
 .theme-options .sage-dot{background:#0d4c19!important}.theme-options .lavender-dot{background:#8065b5!important}.theme-options .mocha-dot{background:#98735f!important}.theme-options .ocean-dot{background:#347fa6!important}
 .theme-options .theme-swatch.active{outline:2px solid var(--ink)!important;outline-offset:3px!important}
 @media(max-width:520px){.tasks-heading{gap:10px!important}.plus-shortcut,.calendar-shortcut{width:48px!important;height:48px!important}.week-strip{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:4px!important;height:130px!important;min-height:130px!important}.week-day{height:130px!important;min-height:130px!important;padding:4px 1px!important}.week-day .weekday{font-size:11px!important}.week-day .day-number{font-size:25px!important}.week-day .day-count{font-size:9px!important;line-height:1.15!important;white-space:normal!important;text-align:center!important}}
+
+
+/* Compact task cards, theme-colored progress rail and visible sync state */
+.header-right{gap:12px;min-width:0}
+.sync-label{font-size:11px;color:var(--muted);white-space:nowrap}
+#taskList .task{min-height:88px;margin-bottom:16px;gap:10px}
+#taskList .task::before{width:7px;margin-right:2px;border-radius:8px;background:var(--accent)}
+#taskList .taskbody{padding:12px 16px;border-radius:26px;min-height:88px}
+#taskList .taskname{font-size:clamp(16px,2.4vw,20px);line-height:1.25;font-weight:600}
+#taskList .meta{font-size:11px;margin-top:6px;gap:6px}
+#taskList .taskbody .muted{font-size:11px;line-height:1.4;margin-top:5px}
+#taskList .task input[type="checkbox"]{appearance:none;width:19px;height:19px;border:1.5px solid var(--accent);border-radius:6px;flex:none;margin:0 2px 0 0;background:var(--card);box-shadow:none;cursor:pointer;position:relative}
+#taskList .task input[type="checkbox"]:checked{background:var(--accent);border-color:var(--accent)}
+#taskList .task input[type="checkbox"]:checked::after{content:"";position:absolute;left:5px;top:2px;width:5px;height:9px;border:solid white;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+#taskList .taskactions{display:flex;align-items:center;gap:3px;position:static;opacity:1}
+#taskList .taskactions button{font-size:15px;padding:4px 6px;border-radius:8px}
+#taskList .taskactions button:hover{background:var(--pale);color:var(--accent-dark)}
+@media(max-width:520px){
+ .sync-label{font-size:10px}
+ #taskList .task{min-height:76px;margin-bottom:12px;gap:7px}
+ #taskList .taskbody{min-height:76px;padding:10px 12px;border-radius:22px}
+ #taskList .taskname{font-size:16px}
+ #taskList .task input[type="checkbox"]{width:18px;height:18px}
+}
