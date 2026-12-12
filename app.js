@@ -59,5 +59,25 @@ function render(){renderTasks();renderCalendar();renderStats()}
 function updateClock(){$("clock").textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0");$("clockLabel").textContent=mode==="work"?"Время учиться":mode==="short"?"Короткий перерыв":"Длинный отдых";$("start").textContent=running?"Ⅱ Пауза":"▶ "+(remaining<(mode==="work"?work*60:mode==="short"?rest*60:900)?"Продолжить":"Начать")}
 function stop(){running=false;clearInterval(interval);interval=null;updateClock()}
 async function finish(){stop();if(mode==="work"){let {error}=await db.from("planner_sessions").insert({user_id:user.id,minutes:work,study_date:today(),task_id:$("timerTask").value||null});if(error)toast("Не удалось сохранить сессию");else{await refreshSessions();toast("Отлично! Учебная сессия завершена 🌸");if("Notification"in window&&Notification.permission==="granted")new Notification("Время учёбы завершено! Пора отдохнуть.")}}else toast("Перерыв завершён!");mode=mode==="work"?"short":"work";document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));remaining=(mode==="work"?work:rest)*60;updateClock()}
-function bind(){document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>page(b.dataset.page));$("add").onclick=()=>openForm();$("calAdd").onclick=()=>{page("tasks");openForm()};$("cancel").onclick=()=>{$("taskForm").hidden=true;editing=null};$("taskForm").onsubmit=taskSubmit;$("taskList").onclick=taskAction;$("taskList").onchange=taskAction;$("dayTasks").onclick=taskAction;$("dayTasks").onchange=taskAction;$("filter").onchange=renderTasks;$("todayBtn").onclick=()=>{selected=today();renderTasks()};$("prev").onclick=()=>{month.setMonth(month.getMonth()-1);renderCalendar()};$("next").onclick=()=>{month.setMonth(month.getMonth()+1);renderCalendar()};$("days").onclick=e=>{let b=e.target.closest("[data-date]");if(b){selected=b.dataset.date;renderCalendar();renderTasks()}};$("subjectForm").onsubmit=async e=>{e.preventDefault();let name=$("subjectName").value.trim();if(name&&await save("planner_subjects",{name},null)){$("subjectName").value="";await refreshSubjects()}};$("subjectList").onclick=async e=>{let b=e.target.closest("[data-sub]");if(b&&confirm("Удалить предмет?")&&await del("planner_subjects",b.dataset.sub))await refreshSubjects()};$("start").onclick=()=>{if(running){stop();return}running=true;updateClock();interval=setInterval(()=>{remaining--;if(remaining<=0){remaining=0;finish()}else updateClock()},1000)};$("reset").onclick=()=>{stop();remaining=(mode==="work"?work:mode==="short"?rest:15)*60;updateClock()};document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{stop();mode=b.dataset.mode;remaining=(mode==="work"?work:mode==="short"?rest:15)*60;document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===b));updateClock()});$("workRange").oninput=e=>{work=+e.target.value;$("workVal").textContent=work+" мин";if(mode==="work"&&!running){remaining=work*60;updateClock()}};$("breakRange").oninput=e=>{rest=+e.target.value;$("breakVal").textContent=rest+" мин";if(mode==="short"&&!running){remaining=rest*60;updateClock()}}}
-auth();updateClock();
+function bind(){
+  document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>page(b.dataset.page));
+  document.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>setTheme(b.dataset.theme));
+  $("add").onclick=()=>openForm();
+  $("calAdd").onclick=()=>{page("tasks");openForm()};
+  $("cancel").onclick=()=>{$("taskForm").hidden=true;editing=null};
+  $("taskForm").onsubmit=taskSubmit;
+  $("taskList").onclick=taskAction;$("taskList").onchange=taskAction;
+  $("dayTasks").onclick=taskAction;$("dayTasks").onchange=taskAction;
+  $("filter").onchange=renderTasks;
+  $("todayBtn").onclick=()=>{selected=today();renderTasks()};
+  $("prev").onclick=()=>{month.setMonth(month.getMonth()-1);renderCalendar()};
+  $("next").onclick=()=>{month.setMonth(month.getMonth()+1);renderCalendar()};
+  $("days").onclick=e=>{let b=e.target.closest("[data-date]");if(b){selected=b.dataset.date;renderCalendar();renderTasks()}};
+}
+function setTheme(name){
+  document.documentElement.dataset.theme=name;
+  document.querySelectorAll("[data-theme]").forEach(b=>b.classList.toggle("active",b.dataset.theme===name));
+  try{localStorage.setItem("planner-theme",name)}catch(e){}
+}
+function initTheme(){let saved="lavender";try{saved=localStorage.getItem("planner-theme")||"lavender"}catch(e){}setTheme(saved)}
+initTheme();
