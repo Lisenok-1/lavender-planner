@@ -42,7 +42,29 @@ async function auth(){
   }
   if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./service-worker.js").catch(()=>{});
 }
-async function load(){status("Синхронизация…");let r=await Promise.all([db.from("planner_tasks").select("*").order("date").order("time"),db.from("planner_sessions").select("*").order("created_at"),db.from("planner_calendar_events").select("*").order("date").order("time")]);let err=r.find(x=>x.error)?.error;if(err){console.error(err);status("Ошибка базы");toast("Проверь, что выполнила schema.sql из архива.");return}tasks=r[0].data||[];sessions=r[1].data||[];events=r[2].data||[];chooseTaskDate();render();status("☁ Синхронизировано");if(channel)db.removeChannel(channel);channel=db.channel("planner-"+user.id).on("postgres_changes",{event:"*",schema:"public",table:"planner_tasks",filter:`user_id=eq.${user.id}`},refreshTasks).on("postgres_changes",{event:"*",schema:"public",table:"planner_sessions",filter:`user_id=eq.${user.id}`},refreshSessions).on("postgres_changes",{event:"*",schema:"public",table:"planner_calendar_events",filter:`user_id=eq.${user.id}`},refreshEvents).subscribe()}
+async function load(){
+  status("Синхронизация…");
+  const [taskResult,sessionResult,eventResult]=await Promise.all([
+    db.from("planner_tasks").select("*").order("date").order("time"),
+    db.from("planner_sessions").select("*").order("created_at"),
+    db.from("planner_calendar_events").select("*").order("date").order("time")
+  ]);
+  const requiredError=taskResult.error||sessionResult.error;
+  if(requiredError){console.error(requiredError);status("Ошибка базы");toast("Проверь таблицы задач и занятий в Supabase.");return}
+  tasks=taskResult.data||[];
+  sessions=sessionResult.data||[];
+  events=eventResult.error?[]:(eventResult.data||[]);
+  chooseTaskDate();
+  render();
+  status(eventResult.error?"☁ Задачи синхронизированы":"☁ Синхронизировано");
+  if(eventResult.error)console.warn("Отдельный календарь недоступен. Проверь planner_calendar_events в Supabase.",eventResult.error);
+  if(channel)db.removeChannel(channel);
+  channel=db.channel("planner-"+user.id)
+    .on("postgres_changes",{event:"*",schema:"public",table:"planner_tasks",filter:`user_id=eq.${user.id}`},refreshTasks)
+    .on("postgres_changes",{event:"*",schema:"public",table:"planner_sessions",filter:`user_id=eq.${user.id}`},refreshSessions)
+    .on("postgres_changes",{event:"*",schema:"public",table:"planner_calendar_events",filter:`user_id=eq.${user.id}`},refreshEvents)
+    .subscribe();
+}
 async function refreshTasks(){let {data,error}=await db.from("planner_tasks").select("*").order("date").order("time");if(!error){tasks=data||[];chooseTaskDate();render();status("☁ Синхронизировано")}}
 async function refreshSessions(){let {data,error}=await db.from("planner_sessions").select("*");if(!error){sessions=data||[];renderStats()}}
 async function save(table,payload,id){status("Сохранение…");let q=id?db.from(table).update(payload).eq("id",id).eq("user_id",user.id):db.from(table).insert({...payload,user_id:user.id});let {error}=await q;if(error){status("Ошибка");toast(error.message);return false}status("☁ Синхронизировано");return true}
