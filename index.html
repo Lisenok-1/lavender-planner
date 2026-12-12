@@ -49,6 +49,7 @@
       </div>
     </div>
     <div class="week-strip" id="weekStrip"></div>
+    <div class="task-add-row"><button type="button" id="addTask" class="task-add-button">＋ Добавить задачу</button></div>
     <div id="taskList" class="card task-list"></div>
     <form id="taskForm" class="card form" hidden><h3 id="formTitle">Новая задача</h3><input id="title" placeholder="Например: подготовить доклад" maxlength="120" required><div class="two"><label>Дата<input id="date" type="date" required></label><label>Время<input id="time" type="time"></label><label>Приоритет<select id="priority"><option>Обычный</option><option>Важный</option><option>Срочный</option></select></label></div><label>Заметка<textarea id="note" rows="3" placeholder="Что важно не забыть?"></textarea></label><label class="check"><input id="reminder" type="checkbox"> Напомнить в выбранное время</label><div class="actions"><button class="primary">Сохранить</button><button type="button" id="cancel" class="secondary">Отмена</button></div></form>
   </section>
