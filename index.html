@@ -26,12 +26,13 @@
   <header class="planner-header">
     <div class="planner-logo" aria-label="MeowToDo"><span class="logo-whiskers">〰</span><span>MeowToDo</span><span class="logo-paw">🐾</span></div>
     <div class="header-right">
-      <div class="theme-menu"><button class="moon-button" aria-label="Выбрать цвет темы">☾</button>
-        <div class="theme-options">
-          <button data-theme="sage"><i class="theme-dot sage-dot"></i>Мятная</button>
-          <button data-theme="lavender"><i class="theme-dot lavender-dot"></i>Лавандовая</button>
-          <button data-theme="mocha"><i class="theme-dot mocha-dot"></i>Кофейная</button>
-          <button data-theme="ocean"><i class="theme-dot ocean-dot"></i>Голубая</button>
+      <div class="theme-menu">
+        <button class="moon-button" type="button" aria-label="Выбрать цвет темы">☾</button>
+        <div class="theme-options" aria-label="Цвет темы">
+          <button type="button" data-theme="sage" class="theme-swatch sage-dot" aria-label="Мятная тема" title="Мятная"></button>
+          <button type="button" data-theme="lavender" class="theme-swatch lavender-dot" aria-label="Лавандовая тема" title="Лавандовая"></button>
+          <button type="button" data-theme="mocha" class="theme-swatch mocha-dot" aria-label="Кофейная тема" title="Кофейная"></button>
+          <button type="button" data-theme="ocean" class="theme-swatch ocean-dot" aria-label="Голубая тема" title="Голубая"></button>
         </div>
       </div>
     </div>
@@ -39,6 +40,7 @@
   <section id="tasks" class="page">
     <div class="tasks-heading">
       <h2>Задачи</h2>
+      <button id="addTask" class="plus-shortcut" type="button" aria-label="Добавить задачу" title="Добавить задачу"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="M24 12v24M12 24h24"/></svg></button>
       <button id="add" class="calendar-shortcut" aria-label="Открыть календарь" title="Выбрать дату">
         <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="12" width="42" height="39" rx="5"/><path d="M17 7v11M39 7v11M8 23h40M16 30h7v7h-7zM28 30h7v7h-7zM40 30h4M16 41h7v5h-7zM28 41h7v5h-7z"/><circle cx="49" cy="48" r="11"/><path d="M49 41v7l5 3"/></svg>
       </button>
@@ -49,7 +51,7 @@
       </div>
     </div>
     <div class="week-strip" id="weekStrip"></div>
-    <div class="task-add-row"><button type="button" id="addTask" class="task-add-button">＋ Добавить задачу</button></div>
+    
     <div id="taskList" class="card task-list"></div>
     <form id="taskForm" class="card form" hidden><h3 id="formTitle">Новая задача</h3><input id="title" placeholder="Например: подготовить доклад" maxlength="120" required><div class="two"><label>Дата<input id="date" type="date" required></label><label>Время<input id="time" type="time"></label><label>Приоритет<select id="priority"><option>Обычный</option><option>Важный</option><option>Срочный</option></select></label></div><label>Заметка<textarea id="note" rows="3" placeholder="Что важно не забыть?"></textarea></label><label class="check"><input id="reminder" type="checkbox"> Напомнить в выбранное время</label><div class="actions"><button class="primary">Сохранить</button><button type="button" id="cancel" class="secondary">Отмена</button></div></form>
   </section>
