@@ -49,7 +49,7 @@ async function load(){
     db.from("planner_sessions").select("*").order("created_at"),
     db.from("planner_calendar_events").select("*").order("date").order("time")
   ]);
-  if(taskResult.error){console.error(taskResult.error);status("Ошибка базы");toast("Не удалось загрузить задачи. Проверь таблицу planner_tasks в Supabase.");return}
+  if(taskResult.error){console.error(taskResult.error);tasks=[];renderTasks();status("Ошибка базы");toast("Не удалось загрузить задачи. Проверь таблицу planner_tasks в Supabase.");return}
   tasks=taskResult.data||[];
   sessions=sessionResult.error?[]:(sessionResult.data||[]);
   if(sessionResult.error)console.warn("Таблица занятий недоступна:",sessionResult.error);
