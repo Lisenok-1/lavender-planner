@@ -1,11 +1,50 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#8065b5"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"><title>Мой планировщик 💜</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2'"></script></head><body><main class="app">
-<header><div><small>ТВОЁ ПРОСТРАНСТВО</small><h1>Мой планировщик <span>✿</span></h1><p id="today" class="muted"></p></div><b class="heart">💜</b></header>
-<section id="login" class="card"><h2>Добро пожаловать!</h2><p class="muted">Войди через Google, чтобы синхронизировать задачи на всех устройствах.</p><button id="signin" class="primary full">Продолжить с Google</button><p class="hint" id="authmsg">Сначала включи Google provider в настройках Supabase — инструкция в README.</p></section>
-<section id="app" hidden><div class="userbar"><span id="email" class="muted"></span><span id="sync">☁ Подключение…</span><button id="signout" class="link">Выйти</button></div>
-<nav><button class="tab active" data-page="tasks">☑ Задачи</button><button class="tab" data-page="calendar">▦ Календарь</button><button class="tab" data-page="timer">◷ Учёба</button><button class="tab" data-page="subjects">▤ Предметы</button><button class="tab" data-page="stats">✧ Статистика</button></nav>
-<section id="tasks" class="page"><div class="hero"><small>ТВОЙ МАЛЕНЬКИЙ ШАГ К БОЛЬШОЙ ЦЕЛИ</small><h2>Всё получится! ✨</h2><div class="between"><span id="progressText">Выполнено 0 из 0</span><b id="percent">0%</b></div><div class="track"><div id="bar"></div></div></div><div class="between"><div><h2>Мои задачи</h2><p id="dateLabel" class="muted"></p></div><button id="add" class="primary">＋ Добавить</button></div><div class="between"><select id="filter"><option value="all">Все задачи</option><option value="open">Невыполненные</option><option value="done">Выполненные</option></select><button id="todayBtn" class="secondary">Сегодня</button></div><div id="taskList" class="card"></div>
-<form id="taskForm" class="card form" hidden><h3 id="formTitle">Новая задача</h3><input id="title" placeholder="Например: подготовить доклад" maxlength="120" required><div class="two"><label>Дата<input id="date" type="date" required></label><label>Время<input id="time" type="time"></label><label>Предмет<select id="subject"><option value="">Без предмета</option></select></label><label>Приоритет<select id="priority"><option>Обычный</option><option>Важный</option><option>Срочный</option></select></label></div><label>Заметка<textarea id="note" rows="3" placeholder="Что важно не забыть?"></textarea></label><label class="check"><input id="reminder" type="checkbox"> Напомнить в выбранное время</label><div class="actions"><button class="primary">Сохранить</button><button type="button" id="cancel" class="secondary">Отмена</button></div></form></section>
-<section id="calendar" class="page" hidden><div class="between"><h2>Мой календарь</h2><button id="calAdd" class="primary">＋ Задача</button></div><div class="card"><div class="between"><button id="prev" class="secondary">‹</button><b id="month"></b><button id="next" class="secondary">›</button></div><div class="cal weekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div id="days" class="cal"></div></div><div class="card"><h3 id="dayTitle"></h3><div id="dayTasks"></div></div></section>
-<section id="timer" class="page" hidden><h2>Время для учёбы 🌷</h2><div class="card timerbox"><div class="modes"><button class="mode active" data-mode="work">Учёба</button><button class="mode" data-mode="short">Перерыв</button><button class="mode" data-mode="long">Длинный отдых</button></div><div class="clock"><strong id="clock">25:00</strong><span id="clockLabel" class="muted">Время учиться</span></div><div class="actions center"><button id="start" class="primary">▶ Начать</button><button id="reset" class="secondary">↺ Сбросить</button></div><label>Над чем работаем?<select id="timerTask"><option value="">Свободная учёба</option></select></label><div class="two"><label>Учёба: <b id="workVal">25 мин</b><input id="workRange" type="range" min="5" max="90" step="5" value="25"></label><label>Перерыв: <b id="breakVal">5 мин</b><input id="breakRange" type="range" min="1" max="30" value="5"></label></div><p class="hint">Таймер работает, пока страница открыта. Завершённые учебные сессии сохраняются в облаке.</p></div></section>
-<section id="subjects" class="page" hidden><h2>Мои предметы</h2><form id="subjectForm" class="inline"><input id="subjectName" placeholder="Название предмета" required maxlength="40"><button class="primary">＋</button></form><div id="subjectList" class="card"></div></section>
-<section id="stats" class="page" hidden><h2>Мои достижения ✨</h2><div class="stats"><div class="card"><small>Выполнено задач</small><strong id="doneStat">0</strong></div><div class="card"><small>Всего задач</small><strong id="totalStat">0</strong></div><div class="card"><small>Минут учёбы</small><strong id="minutesStat">0</strong></div></div><div class="card"><h3>Активность за 7 дней</h3><div id="weekly" class="weekly"></div></div></section><footer>Твой темп — твои правила 💜</footer></section></main><div id="toast" class="toast" hidden></div><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8065b5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<title>Lavender Planner</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2'"></script>
+</head>
+<body>
+<main class="app">
+<header class="top">
+  <div><small>ТВОЁ ПРОСТРАНСТВО</small><h1>Мой планировщик <span>✿</span></h1><p id="today" class="muted"></p></div>
+  <div class="brand-mark">✿</div>
+</header>
+<section id="login" class="card login"><h2>Добро пожаловать!</h2><p class="muted">Войди через Google, чтобы синхронизировать задачи на всех устройствах.</p><button id="signin" class="primary full">Продолжить с Google</button><p class="hint" id="authmsg">Сначала включи Google provider в настройках Supabase.</p></section>
+<section id="app" hidden>
+  <div class="userbar"><span id="email" class="muted"></span><span id="sync">☁ Подключение…</span><button id="signout" class="link">Выйти</button></div>
+  <section class="palette-panel">
+    <div><b>Цвет оформления</b><small>Выбери настроение планировщика</small></div>
+    <div class="palettes" aria-label="Цветовая палитра">
+      <button class="swatch lavender active" data-theme="lavender" aria-label="Лавандовая" title="Лавандовая"></button>
+      <button class="swatch sage" data-theme="sage" aria-label="Шалфейная" title="Шалфейная"></button>
+      <button class="swatch mocha" data-theme="mocha" aria-label="Кофейная" title="Кофейная"></button>
+      <button class="swatch ocean" data-theme="ocean" aria-label="Голубая" title="Голубая"></button>
+    </div>
+  </section>
+  <section id="tasks" class="page">
+    <div class="hero"><small>ТВОЙ МАЛЕНЬКИЙ ШАГ К БОЛЬШОЙ ЦЕЛИ</small><h2>Всё получится! ✨</h2><div class="between"><span id="progressText">Выполнено 0 из 0</span><b id="percent">0%</b></div><div class="track"><div id="bar"></div></div></div>
+    <div class="section-head"><div><h2>Мои задачи</h2><p id="dateLabel" class="muted"></p></div><button id="add" class="primary">＋ Добавить</button></div>
+    <div class="filters"><select id="filter"><option value="all">Все задачи</option><option value="open">Невыполненные</option><option value="done">Выполненные</option></select><button id="todayBtn" class="secondary">Сегодня</button></div>
+    <div id="taskList" class="card task-list"></div>
+    <form id="taskForm" class="card form" hidden><h3 id="formTitle">Новая задача</h3><input id="title" placeholder="Например: подготовить доклад" maxlength="120" required><div class="two"><label>Дата<input id="date" type="date" required></label><label>Время<input id="time" type="time"></label><label>Приоритет<select id="priority"><option>Обычный</option><option>Важный</option><option>Срочный</option></select></label></div><label>Заметка<textarea id="note" rows="3" placeholder="Что важно не забыть?"></textarea></label><label class="check"><input id="reminder" type="checkbox"> Напомнить в выбранное время</label><div class="actions"><button class="primary">Сохранить</button><button type="button" id="cancel" class="secondary">Отмена</button></div></form>
+  </section>
+  <section id="calendar" class="page" hidden><div class="section-head"><h2>Мой календарь</h2><button id="calAdd" class="primary">＋ Задача</button></div><div class="card calendar-card"><div class="between"><button id="prev" class="round-btn">‹</button><b id="month"></b><button id="next" class="round-btn">›</button></div><div class="cal weekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div id="days" class="cal"></div></div><div class="card"><h3 id="dayTitle"></h3><div id="dayTasks"></div></div></section>
+  <section id="stats" class="page" hidden><h2>Мои достижения ✨</h2><div class="stats"><div class="stat-card"><small>Выполнено задач</small><strong id="doneStat">0</strong></div><div class="stat-card"><small>Всего задач</small><strong id="totalStat">0</strong></div><div class="stat-card"><small>Минут учёбы</small><strong id="minutesStat">0</strong></div></div><div class="card"><h3>Активность за 7 дней</h3><div id="weekly" class="weekly"></div></div></section>
+  <footer>Твой темп — твои правила <span>♥</span></footer>
+  <nav class="bottom-nav" aria-label="Основная навигация">
+    <button class="nav-item active" data-page="tasks"><span>☑</span><small>Задачи</small></button>
+    <button class="nav-item" data-page="calendar"><span>▦</span><small>Календарь</small></button>
+    <button class="nav-item" data-page="stats"><span>▥</span><small>Статистика</small></button>
+  </nav>
+</section>
+</main>
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body></html>
