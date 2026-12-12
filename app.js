@@ -8,7 +8,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 let user=null,tasks=[],events=[],sessions=[],selected=today(),calendarSelected=today(),month=new Date(),miniMonth=new Date(),editing=null,eventEditing=null,mode="work",work=25,rest=5,remaining=1500,running=false,interval=null,channel=null;
 function chooseTaskDate(){if(tasks.some(t=>t.date===selected))return;const upcoming=tasks.filter(t=>t.date>=today()).sort((a,b)=>a.date.localeCompare(b.date));selected=upcoming[0]?.date||[...tasks].sort((a,b)=>b.date.localeCompare(a.date))[0]?.date||today()}
 function toast(s){$("toast").textContent=s;$("toast").hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").hidden=true,2800)}
-function status(s){$("sync").textContent=s}
+function status(s){const el=$("sync");if(el)el.textContent=s}
 function showAuth(){$("login").hidden=!!user;$("app").hidden=!user;$("email").textContent=user?.email||""}
 async function auth(){
   bind();
@@ -96,11 +96,13 @@ async function finish(){stop();if(mode==="work"){let {error}=await db.from("plan
 function bind(){
   document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>page(b.dataset.page));
   document.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>setTheme(b.dataset.theme));
-  $("add").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();const panel=$("taskMiniCalendar");panel.hidden=!panel.hidden;if(!panel.hidden){miniMonth=new Date(selected+"T12:00:00");renderMiniCalendar()}});
+  $("add").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();document.querySelector(".theme-menu")?.classList.remove("open");const panel=$("taskMiniCalendar");panel.hidden=!panel.hidden;if(!panel.hidden){miniMonth=new Date(selected+"T12:00:00");renderMiniCalendar()}});
+  $("addTask").onclick=()=>openForm();
+  const moon=$(".moon-button");moon.onclick=e=>{e.stopPropagation();$("taskMiniCalendar").hidden=true;$(".theme-menu").classList.toggle("open")};
   $("miniPrev").onclick=()=>{miniMonth.setMonth(miniMonth.getMonth()-1);renderMiniCalendar()};
   $("miniNext").onclick=()=>{miniMonth.setMonth(miniMonth.getMonth()+1);renderMiniCalendar()};
   $("miniDays").onclick=e=>{const b=e.target.closest("[data-mini-date]");if(!b)return;selected=b.dataset.miniDate;$("taskMiniCalendar").hidden=true;renderTasks()};
-  document.addEventListener("click",e=>{if(!$("taskMiniCalendar").hidden&&!e.target.closest("#taskMiniCalendar")&&!e.target.closest("#add"))$("taskMiniCalendar").hidden=true});
+  document.addEventListener("click",e=>{if(!e.target.closest(".theme-menu"))$(".theme-menu")?.classList.remove("open");if(!$("taskMiniCalendar").hidden&&!e.target.closest("#taskMiniCalendar")&&!e.target.closest("#add"))$("taskMiniCalendar").hidden=true});
   $("calAdd").onclick=()=>openEventForm();
   $("calendarForm").onsubmit=eventSubmit;
   $("eventCancel").onclick=()=>{$("calendarForm").hidden=true;eventEditing=null};
