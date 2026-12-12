@@ -100,7 +100,10 @@ function renderWeekStrip(){
   $("weekStrip").style.display="grid";
 }
 function renderTasks(){renderWeekStrip();let all=tasks.filter(t=>t.date===selected&&!t.done);$("taskList").innerHTML=all.length?all.map(taskHTML).join():'<p class="muted" style="text-align:center;padding:20px">На этот день задач нет</p>'}
-function openForm(t){editing=t?.id||null;$("formTitle").textContent=t?"Изменить задачу":"Новая задача";$("title").value=t?.title||"";$("date").value=t?.date||selected;$("note").value=t?.note||"";renderSubtaskInputs(Array.isArray(t?.subtasks)?t.subtasks:[]);$("taskForm").hidden=false;$("title").focus()}\nfunction subtaskInputHTML(v=""){return '<div class="subtask-input-row"><input type="text" maxlength="120" placeholder="Название подзадачи" value="'+esc(v)+'"><button type="button" class="remove-subtask">×</button></div>'}\nfunction renderSubtaskInputs(a=[]){$("subtaskInputs").innerHTML=a.map(s=>subtaskInputHTML(s.title)).join("")}\nfunction addSubtaskInput(){$("subtaskInputs").insertAdjacentHTML("beforeend",subtaskInputHTML());$("subtaskInputs").lastElementChild.querySelector("input").focus()}
+function openForm(t){editing=t?.id||null;$("formTitle").textContent=t?"Изменить задачу":"Новая задача";$("title").value=t?.title||"";$("date").value=t?.date||selected;$("note").value=t?.note||"";renderSubtaskInputs(Array.isArray(t?.subtasks)?t.subtasks:[]);$("taskForm").hidden=false;$("title").focus()}
+function subtaskInputHTML(v=""){return '<div class="subtask-input-row"><input type="text" maxlength="120" placeholder="Название подзадачи" value="'+esc(v)+'"><button type="button" class="remove-subtask">×</button></div>'}
+function renderSubtaskInputs(a=[]){$("subtaskInputs").innerHTML=a.map(s=>subtaskInputHTML(s.title)).join("")}
+function addSubtaskInput(){$("subtaskInputs").insertAdjacentHTML("beforeend",subtaskInputHTML());$("subtaskInputs").lastElementChild.querySelector("input").focus()}
 async function taskSubmit(e){e.preventDefault();let old=editing?tasks.find(t=>t.id===editing):null;let prev=Array.isArray(old?.subtasks)?old.subtasks:[];let subtasks=[...$("subtaskInputs").querySelectorAll(".subtask-input-row")].map((r,i)=>({title:r.querySelector("input").value.trim(),done:!!prev[i]?.done})).filter(s=>s.title);let p={title:$("title").value.trim(),date:$("date").value,note:$("note").value.trim(),subtasks,done:false};if(!p.title||!p.date)return;if(await save("planner_tasks",p,editing)){$("taskForm").hidden=true;selected=p.date;editing=null;await refreshTasks();toast("Задача сохранена 💜");if(p.reminder)remind(p)}}
 function remind(t){if(!("Notification"in window))return;Notification.requestPermission().then(p=>{let ms=new Date(t.date+"T"+t.time).getTime()-Date.now();if(p==="granted"&&t.time&&t.date===today()&&ms>0&&ms<86400000)setTimeout(()=>new Notification("Напоминание: "+t.title),ms);else if(p!=="granted")toast("Разреши уведомления в браузере.")})}
 async function taskAction(e){let b=e.target.closest("[data-act]");if(!b)return;let t=tasks.find(x=>x.id===b.dataset.id);if(!t)return;if(b.dataset.act==="edit"){openForm(t);return}if(b.dataset.act==="delete"){if(confirm("Удалить задачу?")&&await del("planner_tasks",t.id))await refreshTasks();return}if(b.dataset.act==="toggle"&&await save("planner_tasks",{done:b.checked},t.id)){await refreshTasks();return}if(b.dataset.act==="subtask"){let a=Array.isArray(t.subtasks)?[...t.subtasks]:[],i=Number(b.dataset.index);if(!a[i])return;a[i]={...a[i],done:b.checked};if(await save("planner_tasks",{subtasks:a},t.id))await refreshTasks()}}
@@ -130,7 +133,9 @@ function bind(){
   $("eventCancel").onclick=()=>{$("calendarForm").hidden=true;eventEditing=null};
   $("dayTasks").onclick=eventAction;
   $("cancel").onclick=()=>{$("taskForm").hidden=true;editing=null};
-  $("taskForm").onsubmit=taskSubmit;\n  $("addSubtask").onclick=addSubtaskInput;\n  $("subtaskInputs").onclick=e=>{let b=e.target.closest(".remove-subtask");if(b)b.closest(".subtask-input-row").remove()};
+  $("taskForm").onsubmit=taskSubmit;
+  $("addSubtask").onclick=addSubtaskInput;
+  $("subtaskInputs").onclick=e=>{let b=e.target.closest(".remove-subtask");if(b)b.closest(".subtask-input-row").remove()};
   $("taskList").onclick=taskAction;$("taskList").onchange=taskAction;
   $("dayTasks").onclick=taskAction;$("dayTasks").onchange=taskAction;
   $("prev").onclick=()=>{month.setMonth(month.getMonth()-1);renderCalendar()};
