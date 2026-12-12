@@ -9,7 +9,34 @@ let user=null,tasks=[],subjects=[],sessions=[],selected=today(),month=new Date()
 function toast(s){$("toast").textContent=s;$("toast").hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").hidden=true,2800)}
 function status(s){$("sync").textContent=s}
 function showAuth(){$("login").hidden=!!user;$("app").hidden=!user;$("email").textContent=user?.email||""}
-async function auth(){ $("today").textContent=new Date().toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});$("signin").onclick=async()=>{let {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)$("authmsg").textContent=error.message};$("signout").onclick=()=>db.auth.signOut();db.auth.onAuthStateChange((_e,s)=>{user=s?.user||null;showAuth();if(user)load()});let {data:{session}}=await db.auth.getSession();user=session?.user||null;showAuth();if(user)await load();bind();if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./service-worker.js").catch(()=>{})}
+async function auth(){
+  $("today").textContent=new Date().toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});
+  bind();
+  $("signin").onclick=async()=>{
+    const button=$("signin"),msg=$("authmsg");
+    button.disabled=true;button.textContent="Переход к Google…";msg.textContent="Открываем страницу входа…";
+    try{
+      const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});
+      if(error)throw error;
+      msg.textContent="Если переход не начался, проверь настройки Google в Supabase.";
+    }catch(error){
+      console.error("Google sign-in error:",error);
+      msg.textContent="Ошибка входа: "+(error?.message||String(error));
+      button.disabled=false;button.textContent="Продолжить с Google";
+    }
+  };
+  $("signout").onclick=()=>db.auth.signOut();
+  db.auth.onAuthStateChange((_e,s)=>{user=s?.user||null;showAuth();if(user)load()});
+  try{
+    const {data:{session},error}=await db.auth.getSession();
+    if(error)throw error;
+    user=session?.user||null;showAuth();if(user)await load();
+  }catch(error){
+    console.error("Supabase initialization error:",error);
+    $("authmsg").textContent="Не удалось подключиться к Supabase: "+(error?.message||String(error));
+  }
+  if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./service-worker.js").catch(()=>{});
+}
 async function load(){status("Синхронизация…");let r=await Promise.all([db.from("planner_tasks").select("*").order("date").order("time"),db.from("planner_subjects").select("*").order("name"),db.from("planner_sessions").select("*").order("created_at")]);let err=r.find(x=>x.error)?.error;if(err){console.error(err);status("Ошибка базы");toast("Проверь, что выполнила schema.sql из архива.");return}tasks=r[0].data||[];subjects=r[1].data||[];sessions=r[2].data||[];render();status("☁ Синхронизировано");if(channel)db.removeChannel(channel);channel=db.channel("planner-"+user.id).on("postgres_changes",{event:"*",schema:"public",table:"planner_tasks",filter:`user_id=eq.${user.id}`},refreshTasks).on("postgres_changes",{event:"*",schema:"public",table:"planner_subjects",filter:`user_id=eq.${user.id}`},refreshSubjects).on("postgres_changes",{event:"*",schema:"public",table:"planner_sessions",filter:`user_id=eq.${user.id}`},refreshSessions).subscribe()}
 async function refreshTasks(){let {data,error}=await db.from("planner_tasks").select("*").order("date").order("time");if(!error){tasks=data||[];render();status("☁ Синхронизировано")}}
 async function refreshSubjects(){let {data,error}=await db.from("planner_subjects").select("*").order("name");if(!error){subjects=data||[];renderSubjects();fillSubjects()}}
