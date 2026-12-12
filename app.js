@@ -81,3 +81,4 @@ function setTheme(name){
 }
 function initTheme(){let saved="lavender";try{saved=localStorage.getItem("planner-theme")||"lavender"}catch(e){}setTheme(saved)}
 initTheme();
+auth();
