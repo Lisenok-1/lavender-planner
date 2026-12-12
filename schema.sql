@@ -41,3 +41,6 @@ alter table public.planner_calendar_events enable row level security;
 drop policy if exists "own calendar events" on public.planner_calendar_events;
 create policy "own calendar events" on public.planner_calendar_events for all to authenticated using(auth.uid()=user_id) with check(auth.uid()=user_id);
 alter publication supabase_realtime add table public.planner_calendar_events;
+
+-- Выполнить один раз в Supabase SQL Editor для включения подзадач.
+alter table public.planner_tasks add column if not exists subtasks jsonb not null default '[]'::jsonb;
