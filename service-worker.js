@@ -4,7 +4,7 @@ self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(a=>Promise.al
 self.addEventListener("fetch",e=>{
   if(new URL(e.request.url).origin!==location.origin)return;
   const path=new URL(e.request.url).pathname;
-  if(e.request.mode==="navigate"||/\\/(app\\.js|index\\.html|style\\.css)$/.test(path)){
+  if(e.request.mode==="navigate"||/\/(app\.js|index\.html|style\.css)$/.test(path)){
     e.respondWith(fetch(e.request).then(r=>{if(r.ok)caches.open(C).then(c=>c.put(e.request,r.clone()));return r}).catch(()=>caches.match(e.request).then(c=>c||caches.match("./index.html"))));
     return;
   }
