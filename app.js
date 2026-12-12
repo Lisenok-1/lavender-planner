@@ -5,13 +5,12 @@ const today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth
 const shift=(s,n)=>{let d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 const nice=s=>new Date(s+"T12:00:00").toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"});
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let user=null,tasks=[],events=[],sessions=[],selected=today(),calendarSelected=today(),month=new Date(),editing=null,eventEditing=null,mode="work",work=25,rest=5,remaining=1500,running=false,interval=null,channel=null;
+let user=null,tasks=[],events=[],sessions=[],selected=today(),calendarSelected=today(),month=new Date(),miniMonth=new Date(),editing=null,eventEditing=null,mode="work",work=25,rest=5,remaining=1500,running=false,interval=null,channel=null;
 function chooseTaskDate(){if(tasks.some(t=>t.date===selected))return;const upcoming=tasks.filter(t=>t.date>=today()).sort((a,b)=>a.date.localeCompare(b.date));selected=upcoming[0]?.date||[...tasks].sort((a,b)=>b.date.localeCompare(a.date))[0]?.date||today()}
 function toast(s){$("toast").textContent=s;$("toast").hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").hidden=true,2800)}
 function status(s){$("sync").textContent=s}
 function showAuth(){$("login").hidden=!!user;$("app").hidden=!user;$("email").textContent=user?.email||""}
 async function auth(){
-  $("today").textContent=new Date().toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});
   bind();
   $("signin").onclick=async()=>{
     const button=$("signin"),msg=$("authmsg");
@@ -52,8 +51,19 @@ async function refreshEvents(){let {data,error}=await db.from("planner_calendar_
 function page(n){document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===n));document.querySelectorAll(".page").forEach(p=>p.hidden=p.id!==n);if(n==="calendar")renderCalendar();if(n==="stats")renderStats()}
 function fillSubjects(){}
 function taskHTML(t){return `<div class="task"><input type="checkbox" data-act="toggle" data-id="${t.id}" ${t.done?"checked":""}><div class="taskbody"><div class="taskname ${t.done?"done":""}">${esc(t.title)}</div><div class="meta">${t.time?`◷ ${esc(t.time)}`:""} ${t.subject?`<span class="tag">${esc(t.subject)}</span>`:""}<span class="tag">${esc(t.priority)}</span>${t.reminder?"🔔":""}</div>${t.note?`<p class="muted">${esc(t.note)}</p>`:""}</div><div class="taskactions"><button data-act="edit" data-id="${t.id}">✎</button><button data-act="delete" data-id="${t.id}">×</button></div></div>`}
-function renderWeekStrip(){let d=new Date(selected+"T12:00:00");d.setDate(d.getDate()-((d.getDay()+6)%7));let out="";for(let i=0;i<7;i++){let x=new Date(d);x.setDate(d.getDate()+i);let key=x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"),count=tasks.filter(t=>t.date===key).length,wd=["Вс","Пн","Вт","Ср","Чт","Пт","Сб"][x.getDay()],word=count===1?"задача":count>=2&&count<=4?"задачи":"задач";out+='<button class="week-day '+(key===selected?"selected":"")+'" data-week-date="'+key+'"><span class="weekday">'+wd+'</span><strong>'+x.getDate()+'</strong><span class="day-count">'+count+" "+word+"</span></button>"}$("weekStrip").innerHTML=out}
-function renderTasks(){renderWeekStrip();let all=tasks.filter(t=>t.date===selected),f=$("filter").value,shown=all.filter(t=>f==="all"||(f==="done"?t.done:!t.done));$("taskList").innerHTML=shown.length?shown.map(taskHTML).join():'<p class="muted" style="text-align:center;padding:20px">На этот день задач нет 🌷</p>';$("dateLabel").textContent=nice(selected);let done=all.filter(t=>t.done).length;$("progressText").textContent=`Выполнено ${done} из ${all.length}`;$("percent").textContent=(all.length?Math.round(done/all.length*100):0)+"%";$("bar").style.width=(all.length?done/all.length*100:0)+"%"}
+function renderMiniCalendar(){
+  const y=miniMonth.getFullYear(),m=miniMonth.getMonth(),offset=(new Date(y,m,1).getDay()+6)%7,total=new Date(y,m+1,0).getDate();
+  $("miniMonth").textContent=miniMonth.toLocaleDateString("ru-RU",{month:"long",year:"numeric"});
+  let out="";
+  for(let i=0;i<offset;i++)out+='<span class="mini-empty"></span>';
+  for(let d=1;d<=total;d++){
+    const key=y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+    out+='<button type="button" class="mini-day '+(key===selected?"selected":"")+(key===today()?" today":"")+'" data-mini-date="'+key+'">'+d+'</button>';
+  }
+  $("miniDays").innerHTML=out;
+}
+function renderWeekStrip(){let d=new Date(selected+"T12:00:00");d.setDate(d.getDate()-((d.getDay()+6)%7));let out="";for(let i=0;i<7;i++){let x=new Date(d);x.setDate(d.getDate()+i);let key=x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"),count=tasks.filter(t=>t.date===key).length,wd=["Вс","Пн","Вт","Ср","Чт","Пт","Сб"][x.getDay()],word=count===1?"задача":count>=2&&count<=4?"задачи":"задач";out+='<button class="week-day '+(key===selected?"selected":"")+'" data-week-date="'+key+'"><span class="weekday">'+wd+'</span><strong class="day-number">'+x.getDate()+'</strong><span class="day-count">'+count+" "+word+"</span></button>"}$("weekStrip").innerHTML=out}
+function renderTasks(){renderWeekStrip();let all=tasks.filter(t=>t.date===selected),f=$("filter").value,shown=all.filter(t=>f==="all"||(f==="done"?t.done:!t.done));$("taskList").innerHTML=shown.length?shown.map(taskHTML).join():'<p class="muted" style="text-align:center;padding:20px">На этот день задач нет 🌷</p>';$("dateLabel").textContent=nice(selected)}
 function openForm(t){editing=t?.id||null;$("formTitle").textContent=t?"Изменить задачу":"Новая задача";$("title").value=t?.title||"";$("date").value=t?.date||selected;$("time").value=t?.time||"";$("priority").value=t?.priority||"Обычный";$("note").value=t?.note||"";$("reminder").checked=!!t?.reminder;$("taskForm").hidden=false;$("title").focus()}
 async function taskSubmit(e){e.preventDefault();let p={title:$("title").value.trim(),date:$("date").value,time:$("time").value||null,subject:null,priority:$("priority").value,note:$("note").value,reminder:$("reminder").checked,done:editing?(tasks.find(t=>t.id===editing)?.done||false):false};if(!p.title||!p.date)return;if(await save("planner_tasks",p,editing)){$("taskForm").hidden=true;selected=p.date;editing=null;await refreshTasks();toast("Задача сохранена 💜");if(p.reminder)remind(p)}}
 function remind(t){if(!("Notification"in window))return;Notification.requestPermission().then(p=>{let ms=new Date(t.date+"T"+t.time).getTime()-Date.now();if(p==="granted"&&t.time&&t.date===today()&&ms>0&&ms<86400000)setTimeout(()=>new Notification("Напоминание: "+t.title),ms);else if(p!=="granted")toast("Разреши уведомления в браузере.")})}
@@ -72,7 +82,11 @@ async function finish(){stop();if(mode==="work"){let {error}=await db.from("plan
 function bind(){
   document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>page(b.dataset.page));
   document.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>setTheme(b.dataset.theme));
-  $("add").onclick=()=>openForm();
+  $("add").onclick=()=>{const panel=$("taskMiniCalendar");panel.hidden=!panel.hidden;if(!panel.hidden){miniMonth=new Date(selected+"T12:00:00");renderMiniCalendar()}};
+  $("miniPrev").onclick=()=>{miniMonth.setMonth(miniMonth.getMonth()-1);renderMiniCalendar()};
+  $("miniNext").onclick=()=>{miniMonth.setMonth(miniMonth.getMonth()+1);renderMiniCalendar()};
+  $("miniDays").onclick=e=>{const b=e.target.closest("[data-mini-date]");if(!b)return;selected=b.dataset.miniDate;$("taskMiniCalendar").hidden=true;renderTasks()};
+  document.addEventListener("click",e=>{if(!$("taskMiniCalendar").hidden&&!e.target.closest("#taskMiniCalendar")&&!e.target.closest("#add"))$("taskMiniCalendar").hidden=true});
   $("calAdd").onclick=()=>openEventForm();
   $("calendarForm").onsubmit=eventSubmit;
   $("eventCancel").onclick=()=>{$("calendarForm").hidden=true;eventEditing=null};
