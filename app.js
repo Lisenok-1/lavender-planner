@@ -17,7 +17,12 @@ async function auth(){
     const button=$("signin"),msg=$("authmsg");
     button.disabled=true;button.textContent="Переход к Google…";msg.textContent="Открываем страницу входа…";
     try{
-      const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});
+      const email=$( "loginEmail" ).value.trim();
+      if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+        msg.textContent="Введите корректный адрес электронной почты.";
+        button.disabled=false;button.textContent="Продолжить с Google";return;
+      }
+      const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname,queryParams:{login_hint:email}}});
       if(error)throw error;
       msg.textContent="Если переход не начался, проверь настройки Google в Supabase.";
     }catch(error){
