@@ -242,3 +242,41 @@ body{background:var(--bg);font-family:"Comic Neue","Trebuchet MS",system-ui,sans
  #taskList .taskname{font-size:16px}
  #taskList .task input[type="checkbox"]{width:18px;height:18px}
 }
+
+
+/* Typography and icon scale — focused pass */
+.planner-logo{font-size:26px!important;gap:6px!important}
+.logo-whiskers,.logo-paw{font-size:16px!important}
+.tasks-heading h2{font-size:27px!important;line-height:1.2!important}
+.plus-shortcut,.calendar-shortcut{width:34px!important;height:34px!important}
+.calendar-shortcut svg,.plus-shortcut svg{width:30px!important;height:30px!important}
+.moon-button{width:34px!important;height:34px!important}
+.moon-button:before{font-size:26px!important}
+.sync-label{font-size:10px!important}
+.week-day .weekday{font-size:10px!important}
+.week-day .day-number,.week-day strong{font-size:22px!important;line-height:1!important}
+.week-day .day-count{font-size:9px!important;line-height:1.1!important}
+#taskList .taskname{font-size:18px!important;line-height:1.3!important;font-weight:500!important}
+#taskList .meta{font-size:11px!important;line-height:1.35!important;margin-top:6px!important;gap:6px!important}
+#taskList .taskbody .muted{font-size:11px!important;line-height:1.4!important;margin-top:5px!important}
+#taskList .task input[type=checkbox]{width:17px!important;height:17px!important;min-width:17px!important;border-radius:5px!important}
+#taskList .task input[type=checkbox]:checked::after{left:4px!important;top:1px!important;width:5px!important;height:8px!important;border-width:0 1.5px 1.5px 0!important}
+#taskList .taskactions button{font-size:13px!important;line-height:1!important;padding:4px!important}
+.bottom-nav .nav-item{min-height:62px!important;gap:3px!important;padding:6px 4px!important}
+.bottom-nav .nav-item span{font-size:23px!important;line-height:1.1!important}
+.bottom-nav .nav-item svg{width:23px!important;height:23px!important}
+.bottom-nav .nav-item small{font-size:10px!important;line-height:1.2!important}
+@media(max-width:520px){
+ .planner-logo{font-size:23px!important}
+ .tasks-heading h2{font-size:24px!important}
+ .plus-shortcut,.calendar-shortcut{width:30px!important;height:30px!important}
+ .calendar-shortcut svg,.plus-shortcut svg{width:27px!important;height:27px!important}
+ .week-day .weekday{font-size:9px!important}
+ .week-day .day-number,.week-day strong{font-size:20px!important}
+ .week-day .day-count{font-size:8px!important}
+ #taskList .taskname{font-size:16px!important}
+ #taskList .meta,#taskList .taskbody .muted{font-size:10px!important}
+ .bottom-nav .nav-item{min-height:56px!important}
+ .bottom-nav .nav-item span,.bottom-nav .nav-item svg{font-size:21px!important;width:21px!important;height:21px!important}
+ .bottom-nav .nav-item small{font-size:9px!important}
+}
