@@ -171,3 +171,13 @@ body{background:var(--bg);font-family:"Comic Neue","Trebuchet MS",system-ui,sans
 .nav-item small{font-size:clamp(13px,2.6vw,20px)!important;letter-spacing:0!important}
 .nav-item.active{background:color-mix(in srgb,var(--pale) 80%,transparent)!important;color:var(--ink)!important;font-weight:400!important}
 @media(max-width:520px){.week-strip{gap:5px!important}.week-day{height:142px!important}.bottom-nav{width:calc(100% - 54px)!important;padding:10px 12px calc(10px + env(safe-area-inset-bottom))!important}.nav-item{min-height:100px!important}.nav-item svg{width:44px!important;height:44px!important}}
+
+/* Remove filter/date shortcuts: the task screen is driven by the visible week strip */
+.tasks-toolbar{display:none!important}
+.week-strip{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:1!important;margin-top:8px!important}
+.tasks-heading{position:relative!important;z-index:30!important;overflow:visible!important}
+.task-mini-calendar[hidden]{display:none!important}
+.task-mini-calendar:not([hidden]){display:block!important;position:absolute!important;z-index:99!important;right:0!important;top:calc(100% + 10px)!important;width:min(310px,calc(100vw - 54px))!important;padding:15px!important;background:var(--card)!important;border:1px solid var(--line)!important;border-radius:20px!important;box-shadow:0 12px 35px rgba(20,50,35,.18)!important}
+.week-day{display:flex!important;visibility:visible!important;opacity:1!important;min-height:142px!important}
+.week-day .weekday,.week-day .day-number,.week-day .day-count{display:block!important;visibility:visible!important;opacity:1!important}
+@media(max-width:520px){.week-strip{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:4px!important}.week-day{height:130px!important;min-height:130px!important;padding:5px 1px!important}.week-day .weekday{font-size:11px!important}.week-day .day-number{font-size:25px!important}.week-day .day-count{font-size:9px!important;white-space:normal!important;text-align:center!important}}
