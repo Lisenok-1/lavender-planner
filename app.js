@@ -37,7 +37,8 @@ async function auth(){
         msg.textContent="Введите корректный адрес электронной почты.";
         button.disabled=false;button.textContent="Продолжить с Google";return;
       }
-      const client=await ensureSupabase();\n      const {error}=await client.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname,queryParams:{login_hint:email}}});
+      const client=await ensureSupabase();
+      const {error}=await client.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname,queryParams:{login_hint:email}}});
       if(error)throw error;
       msg.textContent="Если переход не начался, проверь настройки Google в Supabase.";
     }catch(error){
@@ -49,7 +50,8 @@ async function auth(){
   $("signout").onclick=()=>db.auth.signOut();
   db.auth.onAuthStateChange((_e,s)=>{user=s?.user||null;showAuth();if(user)load()});
   try{
-    const client=await ensureSupabase();\n    const {data:{session},error}=await client.auth.getSession();
+    const client=await ensureSupabase();
+    const {data:{session},error}=await client.auth.getSession();
     if(error)throw error;
     user=session?.user||null;showAuth();if(user)await load();
   }catch(error){
