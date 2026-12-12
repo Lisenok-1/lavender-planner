@@ -117,14 +117,14 @@ function stop(){running=false;clearInterval(interval);interval=null;updateClock(
 async function finish(){stop();if(mode==="work"){let {error}=await db.from("planner_sessions").insert({user_id:user.id,minutes:work,study_date:today(),task_id:$("timerTask").value||null});if(error)toast("Не удалось сохранить сессию");else{await refreshSessions();toast("Отлично! Учебная сессия завершена 🌸");if("Notification"in window&&Notification.permission==="granted")new Notification("Время учёбы завершено! Пора отдохнуть.")}}else toast("Перерыв завершён!");mode=mode==="work"?"short":"work";document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));remaining=(mode==="work"?work:rest)*60;updateClock()}
 function bind(){
   document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>page(b.dataset.page));
-  document.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>{setTheme(b.dataset.theme);$(".theme-menu").classList.remove("open")});
+  document.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>{setTheme(b.dataset.theme);document.querySelector(".theme-menu").classList.remove("open")});
   $("add").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();document.querySelector(".theme-menu")?.classList.remove("open");const panel=$("taskMiniCalendar");panel.hidden=!panel.hidden;if(!panel.hidden){miniMonth=new Date(selected+"T12:00:00");renderMiniCalendar()}});
   $("addTask").onclick=()=>openForm();
-  const moon=$(".moon-button");moon.onclick=e=>{e.stopPropagation();$("taskMiniCalendar").hidden=true;$(".theme-menu").classList.toggle("open")};
+  const moon=document.querySelector(".moon-button");moon.onclick=e=>{e.stopPropagation();$("taskMiniCalendar").hidden=true;document.querySelector(".theme-menu").classList.toggle("open")};
   $("miniPrev").onclick=()=>{miniMonth.setMonth(miniMonth.getMonth()-1);renderMiniCalendar()};
   $("miniNext").onclick=()=>{miniMonth.setMonth(miniMonth.getMonth()+1);renderMiniCalendar()};
   $("miniDays").onclick=e=>{const b=e.target.closest("[data-mini-date]");if(!b)return;selected=b.dataset.miniDate;$("taskMiniCalendar").hidden=true;renderTasks()};
-  document.addEventListener("click",e=>{if(!e.target.closest(".theme-menu"))$(".theme-menu")?.classList.remove("open");if(!$("taskMiniCalendar").hidden&&!e.target.closest("#taskMiniCalendar")&&!e.target.closest("#add"))$("taskMiniCalendar").hidden=true});
+  document.addEventListener("click",e=>{if(!e.target.closest(".theme-menu"))document.querySelector(".theme-menu")?.classList.remove("open");if(!$("taskMiniCalendar").hidden&&!e.target.closest("#taskMiniCalendar")&&!e.target.closest("#add"))$("taskMiniCalendar").hidden=true});
   $("calAdd").onclick=()=>openEventForm();
   $("calendarForm").onsubmit=eventSubmit;
   $("eventCancel").onclick=()=>{$("calendarForm").hidden=true;eventEditing=null};
