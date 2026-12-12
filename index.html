@@ -27,24 +27,27 @@
   </div>
 </section>
 <section id="app" hidden>
-  <div class="userbar"><span id="email" class="muted"></span><span id="sync">☁ Подключение…</span><button id="signout" class="link">Выйти</button></div>
-  <section class="palette-panel">
-    <div><b>Цвет оформления</b><small>Выбери настроение планировщика</small></div>
-    <div class="palettes" aria-label="Цветовая палитра">
-      <button class="swatch lavender active" data-theme="lavender" aria-label="Лавандовая" title="Лавандовая"></button>
-      <button class="swatch sage" data-theme="sage" aria-label="Шалфейная" title="Шалфейная"></button>
-      <button class="swatch mocha" data-theme="mocha" aria-label="Кофейная" title="Кофейная"></button>
-      <button class="swatch ocean" data-theme="ocean" aria-label="Голубая" title="Голубая"></button>
+  <header class="planner-header">
+    <div class="planner-logo">MeowToDo</div>
+    <div class="header-right"><span id="sync" class="sync-label">☁ Синхронизировано</span>
+      <div class="theme-menu"><button class="moon-button" aria-label="Выбрать цвет темы">☾</button>
+        <div class="theme-options">
+          <button data-theme="sage"><i class="theme-dot sage-dot"></i>Мятная</button>
+          <button data-theme="lavender"><i class="theme-dot lavender-dot"></i>Лавандовая</button>
+          <button data-theme="mocha"><i class="theme-dot mocha-dot"></i>Кофейная</button>
+          <button data-theme="ocean"><i class="theme-dot ocean-dot"></i>Голубая</button>
+        </div>
+      </div>
     </div>
-  </section>
+  </header><div class="userbar"><span id="email" class="muted"></span><button id="signout" class="link">Выйти</button></div>
   <section id="tasks" class="page">
-    <div class="hero"><small>ТВОЙ МАЛЕНЬКИЙ ШАГ К БОЛЬШОЙ ЦЕЛИ</small><h2>Всё получится! ✨</h2><div class="between"><span id="progressText">Выполнено 0 из 0</span><b id="percent">0%</b></div><div class="track"><div id="bar"></div></div></div>
-    <div class="section-head"><div><h2>Мои задачи</h2><p id="dateLabel" class="muted"></p></div><button id="add" class="primary">＋ Добавить</button></div>
-    <div class="filters"><select id="filter"><option value="all">Все задачи</option><option value="open">Невыполненные</option><option value="done">Выполненные</option></select><button id="todayBtn" class="secondary">Сегодня</button></div>
+    <div class="tasks-heading"><h2>Задачи</h2><button id="add" class="calendar-shortcut" aria-label="Добавить задачу">＋</button></div>
+    <div class="week-strip" id="weekStrip"></div>
+    <div class="tasks-toolbar"><span id="dateLabel"></span><div class="task-filters"><select id="filter"><option value="all">Все</option><option value="open">Активные</option><option value="done">Готовые</option></select><button id="todayBtn" class="today-shortcut">Сегодня</button></div></div>
     <div id="taskList" class="card task-list"></div>
     <form id="taskForm" class="card form" hidden><h3 id="formTitle">Новая задача</h3><input id="title" placeholder="Например: подготовить доклад" maxlength="120" required><div class="two"><label>Дата<input id="date" type="date" required></label><label>Время<input id="time" type="time"></label><label>Приоритет<select id="priority"><option>Обычный</option><option>Важный</option><option>Срочный</option></select></label></div><label>Заметка<textarea id="note" rows="3" placeholder="Что важно не забыть?"></textarea></label><label class="check"><input id="reminder" type="checkbox"> Напомнить в выбранное время</label><div class="actions"><button class="primary">Сохранить</button><button type="button" id="cancel" class="secondary">Отмена</button></div></form>
   </section>
-  <section id="calendar" class="page" hidden><div class="section-head"><h2>Мой календарь</h2><button id="calAdd" class="primary">＋ Задача</button></div><div class="card calendar-card"><div class="between"><button id="prev" class="round-btn">‹</button><b id="month"></b><button id="next" class="round-btn">›</button></div><div class="cal weekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div id="days" class="cal"></div></div><div class="card"><h3 id="dayTitle"></h3><div id="dayTasks"></div></div></section>
+  <section id="calendar" class="page" hidden><div class="section-head"><h2>Мой календарь</h2><button id="calAdd" class="primary">＋ Событие</button></div><div class="card calendar-card"><div class="between"><button id="prev" class="round-btn">‹</button><b id="month"></b><button id="next" class="round-btn">›</button></div><div class="cal weekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div id="days" class="cal"></div></div><div class="card"><h3 id="dayTitle"></h3><div id="dayTasks"></div></div><form id="calendarForm" class="card form" hidden><h3>Новое событие</h3><input id="eventTitle" placeholder="Название события" maxlength="120" required><label>Дата<input id="eventDate" type="date" required></label><label>Время<input id="eventTime" type="time"></label><label>Описание<textarea id="eventNote" rows="3" placeholder="Описание"></textarea></label><div class="actions"><button class="primary">Сохранить</button><button type="button" id="eventCancel" class="secondary">Отмена</button></div></form></section>
   <section id="stats" class="page" hidden><h2>Мои достижения ✨</h2><div class="stats"><div class="stat-card"><small>Выполнено задач</small><strong id="doneStat">0</strong></div><div class="stat-card"><small>Всего задач</small><strong id="totalStat">0</strong></div><div class="stat-card"><small>Минут учёбы</small><strong id="minutesStat">0</strong></div></div><div class="card"><h3>Активность за 7 дней</h3><div id="weekly" class="weekly"></div></div></section>
   <footer>Твой темп — твои правила <span>♥</span></footer>
   <nav class="bottom-nav" aria-label="Основная навигация">
