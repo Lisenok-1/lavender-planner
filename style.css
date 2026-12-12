@@ -181,3 +181,18 @@ body{background:var(--bg);font-family:"Comic Neue","Trebuchet MS",system-ui,sans
 .week-day{display:flex!important;visibility:visible!important;opacity:1!important;min-height:142px!important}
 .week-day .weekday,.week-day .day-number,.week-day .day-count{display:block!important;visibility:visible!important;opacity:1!important}
 @media(max-width:520px){.week-strip{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:4px!important}.week-day{height:130px!important;min-height:130px!important;padding:5px 1px!important}.week-day .weekday{font-size:11px!important}.week-day .day-number{font-size:25px!important}.week-day .day-count{font-size:9px!important;white-space:normal!important;text-align:center!important}}
+
+
+/* Final layout fixes: week row, add-task action and separate popovers */
+.theme-menu:hover .theme-options,.theme-menu:focus-within .theme-options{display:none!important}
+.theme-menu.open .theme-options{display:grid!important;z-index:60!important;right:0!important;top:calc(100% + 8px)!important}
+.theme-menu{z-index:61!important}
+.tasks-heading{z-index:25!important}
+.task-mini-calendar:not([hidden]){z-index:45!important}
+.task-add-row{display:flex;justify-content:flex-end;margin:-16px 2px 18px;position:relative;z-index:2}
+.task-add-button{border:1px solid var(--line);border-radius:24px;padding:9px 18px;background:var(--pale);color:var(--accent-dark);font:inherit;font-size:15px;cursor:pointer}
+.task-add-button:active{transform:scale(.98)}
+.week-strip{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:7px!important;width:100%!important;min-height:142px!important;margin:0 0 35px!important;overflow:visible!important}
+.week-day{width:100%!important;min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:space-evenly!important;min-height:142px!important;height:142px!important;visibility:visible!important;opacity:1!important}
+.week-day .weekday,.week-day .day-number,.week-day .day-count{display:block!important;visibility:visible!important;opacity:1!important}
+@media(max-width:520px){.week-strip{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:4px!important;min-height:128px!important}.week-day{height:128px!important;min-height:128px!important;border-radius:42px!important;padding:4px 1px!important}.week-day .weekday{font-size:11px!important}.week-day .day-number{font-size:25px!important}.week-day .day-count{font-size:9px!important;white-space:normal!important;line-height:1.15!important;text-align:center!important}.task-add-row{margin-top:-12px}}
