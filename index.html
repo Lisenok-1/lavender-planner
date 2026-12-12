@@ -6,7 +6,35 @@
 <meta name="theme-color" content="#8065b5">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=19">
+<style>
+@media (max-width: 600px) {
+  #taskList .task > input[type="checkbox"],
+  #taskList .task-subtask input[type="checkbox"] {
+    box-sizing: border-box !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px !important;
+    min-height: 16px !important;
+    max-width: 16px !important;
+    max-height: 16px !important;
+    flex: 0 0 16px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 1.4px solid var(--accent) !important;
+    border-radius: 50% !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+  #taskList .task > input[type="checkbox"]:checked,
+  #taskList .task-subtask input[type="checkbox"]:checked {
+    background: var(--accent) !important;
+    border-color: var(--accent) !important;
+  }
+}
+</style>
 <title>MeowToDo — планировщик</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2'"></script>
 </head>
