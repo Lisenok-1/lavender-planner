@@ -196,3 +196,25 @@ body{background:var(--bg);font-family:"Comic Neue","Trebuchet MS",system-ui,sans
 .week-day{width:100%!important;min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:space-evenly!important;min-height:142px!important;height:142px!important;visibility:visible!important;opacity:1!important}
 .week-day .weekday,.week-day .day-number,.week-day .day-count{display:block!important;visibility:visible!important;opacity:1!important}
 @media(max-width:520px){.week-strip{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:4px!important;min-height:128px!important}.week-day{height:128px!important;min-height:128px!important;border-radius:42px!important;padding:4px 1px!important}.week-day .weekday{font-size:11px!important}.week-day .day-number{font-size:25px!important}.week-day .day-count{font-size:9px!important;white-space:normal!important;line-height:1.15!important;text-align:center!important}.task-add-row{margin-top:-12px}}
+
+/* User-reference layout refinements */
+:root{--bg:#eaf5ef;--card:#edf6f1;--ink:#101a14;--muted:#60746a;--line:#d2dfd8;--accent:#0d4c19;--accent-dark:#063e12;--pale:#e1eee7;--tint:#edf6f1}
+:root[data-theme="lavender"]{--bg:#f0ebf7;--card:#f4f0f8;--ink:#17121d;--muted:#776c83;--line:#ddd4e8;--accent:#65508c;--accent-dark:#443263;--pale:#e8e0f1;--tint:#f4f0f8}
+:root[data-theme="sage"]{--bg:#eaf5ef;--card:#edf6f1;--ink:#101a14;--muted:#60746a;--line:#d2dfd8;--accent:#0d4c19;--accent-dark:#063e12;--pale:#e1eee7;--tint:#edf6f1}
+:root[data-theme="mocha"]{--bg:#f3ece5;--card:#f7f1eb;--ink:#211811;--muted:#817064;--line:#e1d5c9;--accent:#80553b;--accent-dark:#593923;--pale:#eee2d6;--tint:#f7f1eb}
+:root[data-theme="ocean"]{--bg:#eaf3f7;--card:#eff6f9;--ink:#101b22;--muted:#637984;--line:#d2e0e7;--accent:#17546c;--accent-dark:#103e53;--pale:#e0edf3;--tint:#eff6f9}
+.tasks-heading{display:flex;align-items:center;gap:14px;position:relative;z-index:25;margin-bottom:25px}
+.tasks-heading h2{margin-right:auto}
+.plus-shortcut,.calendar-shortcut{width:52px;height:52px;flex:none;border:0;background:transparent;color:var(--ink);padding:0;cursor:pointer}
+.plus-shortcut svg,.calendar-shortcut svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.week-strip{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:7px!important;width:100%!important;min-height:142px!important;height:142px!important;margin:0 0 35px!important;visibility:visible!important;opacity:1!important;overflow:visible!important}
+.week-day{display:flex!important;min-width:0!important;height:142px!important;min-height:142px!important;visibility:visible!important;opacity:1!important}
+.week-day .weekday,.week-day .day-number,.week-day .day-count{display:block!important;visibility:visible!important;opacity:1!important}
+.task-add-row{display:none!important}
+.theme-menu{position:relative;z-index:80}
+.theme-options{display:flex!important;position:absolute!important;right:48px!important;top:50%!important;transform:translate(12px,-50%) scale(.92)!important;transform-origin:right center!important;gap:10px!important;min-width:0!important;padding:9px 12px!important;border-radius:28px!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .18s ease,transform .18s ease,visibility .18s!important;background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:0 8px 25px #00000012!important}
+.theme-menu.open .theme-options{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:translate(0,-50%) scale(1)!important}
+.theme-options .theme-swatch{display:block!important;width:22px!important;height:22px!important;min-width:22px!important;padding:0!important;border:0!important;border-radius:50%!important;box-shadow:0 0 0 1px #00000014!important;cursor:pointer!important}
+.theme-options .sage-dot{background:#0d4c19!important}.theme-options .lavender-dot{background:#8065b5!important}.theme-options .mocha-dot{background:#98735f!important}.theme-options .ocean-dot{background:#347fa6!important}
+.theme-options .theme-swatch.active{outline:2px solid var(--ink)!important;outline-offset:3px!important}
+@media(max-width:520px){.tasks-heading{gap:10px!important}.plus-shortcut,.calendar-shortcut{width:48px!important;height:48px!important}.week-strip{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:4px!important;height:130px!important;min-height:130px!important}.week-day{height:130px!important;min-height:130px!important;padding:4px 1px!important}.week-day .weekday{font-size:11px!important}.week-day .day-number{font-size:25px!important}.week-day .day-count{font-size:9px!important;line-height:1.15!important;white-space:normal!important;text-align:center!important}}
