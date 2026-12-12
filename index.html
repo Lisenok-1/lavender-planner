@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css">
-<title>Lavender Planner</title>
+<title>MeowToDo — планировщик</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2'"></script>
 </head>
 <body>
@@ -16,7 +16,16 @@
   <div><small>ТВОЁ ПРОСТРАНСТВО</small><h1>Мой планировщик <span>✿</span></h1><p id="today" class="muted"></p></div>
   <div class="brand-mark">✿</div>
 </header>
-<section id="login" class="card login"><h2>Добро пожаловать!</h2><p class="muted">Войди через Google, чтобы синхронизировать задачи на всех устройствах.</p><button id="signin" class="primary full">Продолжить с Google</button><p class="hint" id="authmsg">Сначала включи Google provider в настройках Supabase.</p></section>
+<section id="login" class="login-screen">
+  <div class="login-brand" aria-label="MeowToDo"><span>Meow</span><span class="brand-paw">🐾</span><span>ToDo</span></div>
+  <div class="login-card">
+    <h2>Добро пожаловать!</h2>
+    <label class="email-label" for="loginEmail">Email</label>
+    <input id="loginEmail" class="login-email" type="email" autocomplete="email" placeholder="Введите вашу почту" required>
+    <button id="signin" class="login-google">Продолжить с Google</button>
+    <p class="hint" id="authmsg">Войди, чтобы сохранять свои задачи.</p>
+  </div>
+</section>
 <section id="app" hidden>
   <div class="userbar"><span id="email" class="muted"></span><span id="sync">☁ Подключение…</span><button id="signout" class="link">Выйти</button></div>
   <section class="palette-panel">
