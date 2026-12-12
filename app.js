@@ -1,6 +1,22 @@
 // Публичные параметры Supabase. Не вставляйте сюда Secret/service_role key.
 const SUPABASE_URL="https://pcaydqqqegnwnzqnhqbl.supabase.co", KEY="sb_publishable_ipT9mQ-PhyiKRKQ0csHaPA_f4UG7mgC";
-const db=window.supabase.createClient(SUPABASE_URL,KEY),$=id=>document.getElementById(id);
+let db=window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,KEY):null;
+const $=id=>document.getElementById(id);
+async function ensureSupabase(){
+  if(window.supabase?.createClient){if(!db)db=window.supabase.createClient(SUPABASE_URL,KEY);return db}
+  const sources=["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2","https://unpkg.com/@supabase/supabase-js@2"];
+  for(const src of sources){
+    try{
+      await new Promise((resolve,reject)=>{
+        const script=document.createElement("script");
+        script.src=src;script.async=true;script.onload=resolve;script.onerror=()=>reject(new Error("Не удалось загрузить библиотеку авторизации"));
+        document.head.appendChild(script);
+      });
+      if(window.supabase?.createClient){db=window.supabase.createClient(SUPABASE_URL,KEY);return db}
+    }catch(error){console.warn("Supabase CDN unavailable:",src,error)}
+  }
+  throw new Error("Не удалось загрузить модуль входа. Проверь подключение к интернету и обнови страницу.");
+}
 const today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 const shift=(s,n)=>{let d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 const nice=s=>new Date(s+"T12:00:00").toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"});
@@ -21,7 +37,7 @@ async function auth(){
         msg.textContent="Введите корректный адрес электронной почты.";
         button.disabled=false;button.textContent="Продолжить с Google";return;
       }
-      const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname,queryParams:{login_hint:email}}});
+      const client=await ensureSupabase();\n      const {error}=await client.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname,queryParams:{login_hint:email}}});
       if(error)throw error;
       msg.textContent="Если переход не начался, проверь настройки Google в Supabase.";
     }catch(error){
@@ -33,7 +49,7 @@ async function auth(){
   $("signout").onclick=()=>db.auth.signOut();
   db.auth.onAuthStateChange((_e,s)=>{user=s?.user||null;showAuth();if(user)load()});
   try{
-    const {data:{session},error}=await db.auth.getSession();
+    const client=await ensureSupabase();\n    const {data:{session},error}=await client.auth.getSession();
     if(error)throw error;
     user=session?.user||null;showAuth();if(user)await load();
   }catch(error){
