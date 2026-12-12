@@ -319,3 +319,5 @@ body{background:var(--bg);font-family:"Comic Neue","Trebuchet MS",system-ui,sans
   #taskList .task input[type="checkbox"]{border-radius:50%!important}
   #taskList .task input[type="checkbox"]:checked::after{display:none!important;content:none!important}
 }
+
+.subtasks-editor{margin:16px 0}.subtasks-editor-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.subtask-input-row{display:flex;gap:8px;margin:8px 0}.subtask-input-row input{flex:1;min-width:0}.remove-subtask{width:38px;height:38px;border:0;border-radius:12px;background:var(--pale);font-size:22px}.task-subtasks{display:grid;gap:7px;margin-top:10px}.task-subtask{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}.task-subtask input{width:16px;height:16px;accent-color:var(--accent)}.task-subtask.done span{text-decoration:line-through;opacity:.65}
