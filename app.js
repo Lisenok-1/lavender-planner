@@ -6,7 +6,7 @@ const shift=(s,n)=>{let d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);retur
 const nice=s=>new Date(s+"T12:00:00").toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"});
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let user=null,tasks=[],events=[],sessions=[],selected=today(),calendarSelected=today(),month=new Date(),miniMonth=new Date(),editing=null,eventEditing=null,mode="work",work=25,rest=5,remaining=1500,running=false,interval=null,channel=null;
-function chooseTaskDate(){if(tasks.some(t=>t.date===selected))return;const upcoming=tasks.filter(t=>t.date>=today()).sort((a,b)=>a.date.localeCompare(b.date));selected=upcoming[0]?.date||[...tasks].sort((a,b)=>b.date.localeCompare(a.date))[0]?.date||today()}
+function chooseTaskDate(){if(!selected)selected=today()}
 function toast(s){$("toast").textContent=s;$("toast").hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").hidden=true,2800)}
 function status(s){const el=$("sync");if(el)el.textContent=s}
 function showAuth(){$("login").hidden=!!user;$("app").hidden=!user;$("email").textContent=user?.email||""}
@@ -49,10 +49,10 @@ async function load(){
     db.from("planner_sessions").select("*").order("created_at"),
     db.from("planner_calendar_events").select("*").order("date").order("time")
   ]);
-  const requiredError=taskResult.error||sessionResult.error;
-  if(requiredError){console.error(requiredError);status("Ошибка базы");toast("Проверь таблицы задач и занятий в Supabase.");return}
+  if(taskResult.error){console.error(taskResult.error);status("Ошибка базы");toast("Не удалось загрузить задачи. Проверь таблицу planner_tasks в Supabase.");return}
   tasks=taskResult.data||[];
-  sessions=sessionResult.data||[];
+  sessions=sessionResult.error?[]:(sessionResult.data||[]);
+  if(sessionResult.error)console.warn("Таблица занятий недоступна:",sessionResult.error);
   events=eventResult.error?[]:(eventResult.data||[]);
   chooseTaskDate();
   render();
@@ -117,7 +117,7 @@ function stop(){running=false;clearInterval(interval);interval=null;updateClock(
 async function finish(){stop();if(mode==="work"){let {error}=await db.from("planner_sessions").insert({user_id:user.id,minutes:work,study_date:today(),task_id:$("timerTask").value||null});if(error)toast("Не удалось сохранить сессию");else{await refreshSessions();toast("Отлично! Учебная сессия завершена 🌸");if("Notification"in window&&Notification.permission==="granted")new Notification("Время учёбы завершено! Пора отдохнуть.")}}else toast("Перерыв завершён!");mode=mode==="work"?"short":"work";document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));remaining=(mode==="work"?work:rest)*60;updateClock()}
 function bind(){
   document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>page(b.dataset.page));
-  document.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>setTheme(b.dataset.theme));
+  document.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>{setTheme(b.dataset.theme);$(".theme-menu").classList.remove("open")});
   $("add").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();document.querySelector(".theme-menu")?.classList.remove("open");const panel=$("taskMiniCalendar");panel.hidden=!panel.hidden;if(!panel.hidden){miniMonth=new Date(selected+"T12:00:00");renderMiniCalendar()}});
   $("addTask").onclick=()=>openForm();
   const moon=$(".moon-button");moon.onclick=e=>{e.stopPropagation();$("taskMiniCalendar").hidden=true;$(".theme-menu").classList.toggle("open")};
