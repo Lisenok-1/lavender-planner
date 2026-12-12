@@ -15,3 +15,72 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}.bottom-
 .toast{position:fixed;z-index:20;bottom:90px;left:50%;transform:translateX(-50%);background:var(--accent-dark);color:white;padding:12px 18px;border-radius:13px;max-width:90%}[hidden]{display:none!important}
 @media(min-width:650px){.app{padding:35px 28px 115px}.page{max-width:760px}.bottom-nav{bottom:18px;border:1px solid var(--line);border-radius:22px}.toast{bottom:105px}}
 @media(max-width:430px){.app{padding:17px 13px 105px}.card{padding:14px}.palette-panel{align-items:flex-start;flex-direction:column}.palettes{padding:3px 0}.stats{gap:6px}.stat-card{padding:11px 9px}.stat-card strong{font-size:23px}.two{gap:8px}.filters .secondary{padding:10px}}
+
+
+/* MeowToDo login screen */
+body:has(#login:not([hidden])) {
+  min-height:100svh;
+  background:#b9d8ee url("https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1400&q=88") center center / cover fixed no-repeat;
+  color:#fff;
+}
+body:has(#login:not([hidden]))::before {
+  content:""; position:fixed; inset:0; z-index:-1;
+  background:linear-gradient(180deg,rgba(20,18,16,.12),rgba(20,18,16,.08) 48%,rgba(20,18,16,.22));
+}
+body:has(#login:not([hidden])) .app {
+  width:100%; max-width:760px; min-height:100svh; margin:0 auto;
+  padding:clamp(34px,8vh,78px) 24px 34px;
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+}
+body:has(#login:not([hidden])) .top {display:none}
+.login-screen {width:100%; display:flex; flex-direction:column; align-items:center; gap:clamp(125px,25vh,220px)}
+.login-brand {
+  display:flex; align-items:center; justify-content:center; gap:2px;
+  color:#ed741e; font-family: "Trebuchet MS",system-ui,sans-serif;
+  font-size:clamp(43px,10vw,76px); line-height:1; font-weight:1000;
+  letter-spacing:-3px; -webkit-text-stroke:2px #fff8ed;
+  paint-order:stroke fill; text-shadow:0 3px 0 #fff,0 6px 0 rgba(132,61,24,.22);
+  filter:drop-shadow(0 3px 2px rgba(70,36,20,.18));
+}
+.brand-paw {font-size:.48em; align-self:flex-start; margin:0 -3px 0 -2px; transform:rotate(15deg)}
+.login-card {
+  width:min(100%,620px); min-height:420px; padding:38px clamp(25px,7vw,68px);
+  display:flex; flex-direction:column; justify-content:center;
+  border:1px solid rgba(255,255,255,.62); border-radius:42px;
+  background:rgba(255,255,255,.20); backdrop-filter:blur(9px); -webkit-backdrop-filter:blur(9px);
+  box-shadow:0 12px 40px rgba(25,34,40,.12),inset 0 1px 0 rgba(255,255,255,.28);
+}
+.login-card h2 {
+  color:#fff; text-align:center; font-family:"Trebuchet MS",system-ui,sans-serif;
+  font-weight:500; font-size:clamp(30px,6vw,48px); margin:0 0 48px;
+  text-shadow:0 2px 6px rgba(0,0,0,.12);
+}
+.login-card .email-label {color:#fff;font-size:17px;letter-spacing:0;margin:0 0 7px 30px}
+.login-email {
+  height:58px; border:0; border-radius:999px; padding:0 28px;
+  background:#fff; color:#332d2a; font-size:17px;
+  box-shadow:0 5px 14px rgba(0,0,0,.12);
+}
+.login-email::placeholder {color:#aaa}
+.login-google {
+  height:58px; width:100%; margin-top:78px; border:0; border-radius:999px;
+  background:#ffc6a5; color:#231a16; font-size:17px; font-weight:500;
+  cursor:pointer; box-shadow:0 5px 12px rgba(0,0,0,.16);
+  transition:transform .18s,background .18s;
+}
+.login-google:hover {background:#ffb990;transform:translateY(-1px)}
+.login-google:disabled {opacity:.7;cursor:wait}
+.login-card .hint {color:#fff;text-align:center;margin:15px 0 0;font-size:12px;text-shadow:0 1px 4px rgba(0,0,0,.35)}
+@media(max-width:520px) {
+  body:has(#login:not([hidden])) .app {padding:clamp(35px,8vh,70px) 22px 28px}
+  .login-screen {gap:clamp(150px,22vh,205px)}
+  .login-card {min-height:390px;padding:34px 28px;border-radius:38px}
+  .login-card h2 {margin-bottom:46px}
+  .login-google {margin-top:76px}
+}
+@media(max-height:700px) {
+  .login-screen {gap:9vh}
+  .login-card {min-height:350px}
+  .login-card h2 {margin-bottom:28px}
+  .login-google {margin-top:38px}
+}
