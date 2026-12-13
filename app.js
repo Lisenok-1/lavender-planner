@@ -141,7 +141,7 @@ function bind(){
   $("addSubtask").onclick=addSubtaskInput;
   $("subtaskInputs").onclick=e=>{let b=e.target.closest(".remove-subtask");if(b)b.closest(".subtask-input-row").remove()};
   $("taskList").onclick=taskAction;$("taskList").onchange=taskAction;
-  $("dayTasks").onclick=taskAction;$("dayTasks").onchange=taskAction;
+  $("dayTasks").onclick=eventAction;
   $("prev").onclick=()=>{month.setMonth(month.getMonth()-1);renderCalendar()};
   $("next").onclick=()=>{month.setMonth(month.getMonth()+1);renderCalendar()};
   $("days").onclick=e=>{let b=e.target.closest("[data-date]");if(b){calendarSelected=b.dataset.date;renderCalendar()}};
