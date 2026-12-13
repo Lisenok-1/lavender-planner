@@ -103,22 +103,7 @@ function renderMiniCalendar(){
   }
   $("miniDays").innerHTML=out;
 }
-function renderWeekStrip(){
-  const base=new Date(selected+"T12:00:00");
-  base.setDate(base.getDate()-((base.getDay()+6)%7));
-  const names=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
-  let out="";
-  for(let i=0;i<7;i++){
-    const d=new Date(base);d.setDate(base.getDate()+i);
-    const key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-    const count=tasks.filter(t=>t.date===key&&!t.done).length;
-    const word=count===1?"задача":count>=2&&count<=4?"задачи":"задач";
-    out+='<button type="button" class="week-day '+(key===selected?"selected":"")+'" data-week-date="'+key+'"><span class="weekday">'+names[i]+'</span><strong class="day-number">'+d.getDate()+'</strong><span class="day-count">'+count+' '+word+'</span></button>';
-  }
-  $("weekStrip").innerHTML=out;
-  $("weekStrip").style.display="grid";
-}
-function renderTasks(){renderWeekStrip();let all=tasks.filter(t=>!t.done).sort((a,b)=>(a.date||"").localeCompare(b.date||""));$("taskList").innerHTML=all.length?all.map(taskHTML).join():'<p class="muted" style="text-align:center;padding:20px">Задач пока нет</p>'}
+function renderTasks(){let all=tasks.filter(t=>!t.done).sort((a,b)=>(a.date||"").localeCompare(b.date||""));$("taskList").innerHTML=all.length?all.map(taskHTML).join():'<p class="muted" style="text-align:center;padding:20px">Задач пока нет</p>'}
 function openForm(t){editing=t?.id||null;$("formTitle").textContent=t?"Изменить задачу":"Новая задача";$("title").value=t?.title||"";$("date").value=t?.date||selected;$("note").value=t?.note||"";renderSubtaskInputs(Array.isArray(t?.subtasks)?t.subtasks:[]);$("taskForm").hidden=false;$("title").focus()}
 function subtaskInputHTML(v=""){return '<div class="subtask-input-row"><input type="text" maxlength="120" placeholder="Название подзадачи" value="'+esc(v)+'"><button type="button" class="remove-subtask">×</button></div>'}
 function renderSubtaskInputs(a=[]){$("subtaskInputs").innerHTML=a.map(s=>subtaskInputHTML(s.title)).join("")}
@@ -160,7 +145,6 @@ function bind(){
   $("prev").onclick=()=>{month.setMonth(month.getMonth()-1);renderCalendar()};
   $("next").onclick=()=>{month.setMonth(month.getMonth()+1);renderCalendar()};
   $("days").onclick=e=>{let b=e.target.closest("[data-date]");if(b){calendarSelected=b.dataset.date;renderCalendar()}};
-  $("weekStrip").onclick=e=>{let b=e.target.closest("[data-week-date]");if(b){selected=b.dataset.weekDate;renderTasks()}};
 }
 function setTheme(name){
   document.documentElement.dataset.theme=name;
