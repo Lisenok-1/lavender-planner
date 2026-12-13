@@ -103,7 +103,7 @@ function renderMiniCalendar(){
   }
   $("miniDays").innerHTML=out;
 }
-function renderTasks(){let all=tasks.filter(t=>!t.done).sort((a,b)=>(a.date||"").localeCompare(b.date||""));$("taskList").innerHTML=all.length?all.map(taskHTML).join():'<p class="muted" style="text-align:center;padding:20px">Задач пока нет</p>'}
+function renderTasks(){let all=tasks.filter(t=>!t.done).sort((a,b)=>(a.date||"").localeCompare(b.date||""));$("taskList").innerHTML=all.length?all.map(taskHTML).join(""):'<p class="muted" style="text-align:center;padding:20px">Задач пока нет</p>'}
 function openForm(t){editing=t?.id||null;$("formTitle").textContent=t?"Изменить задачу":"Новая задача";$("title").value=t?.title||"";$("date").value=t?.date||selected;$("note").value=t?.note||"";renderSubtaskInputs(Array.isArray(t?.subtasks)?t.subtasks:[]);$("taskForm").hidden=false;$("title").focus()}
 function subtaskInputHTML(v=""){return '<div class="subtask-input-row"><input type="text" maxlength="120" placeholder="Название подзадачи" value="'+esc(v)+'"><button type="button" class="remove-subtask">×</button></div>'}
 function renderSubtaskInputs(a=[]){$("subtaskInputs").innerHTML=a.map(s=>subtaskInputHTML(s.title)).join("")}
