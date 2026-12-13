@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#8065b5">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=23">
 <style>
 @media (max-width: 600px) {
   #taskList .task > input[type="checkbox"],
@@ -65,6 +65,41 @@
 @media(max-width:600px){
   #taskList > .task{padding:13px 0!important;gap:8px!important}
   #taskList > .task > .taskbody{padding:4px 6px!important}
+}
+
+
+/* Final task list layout: remove every card/pill surface, keep only row dividers */
+#taskList.card,
+#taskList.task-list{
+  background:transparent!important;
+  background-color:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+  margin:0!important;
+}
+#taskList .task,
+#taskList .taskbody{
+  background:transparent!important;
+  background-color:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+#taskList .task{
+  display:flex!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:15px 0!important;
+  border-bottom:1px solid var(--line)!important;
+}
+#taskList .task:last-child{border-bottom:0!important}
+#taskList .task::before{display:none!important;content:none!important}
+#taskList .taskbody{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  padding:4px 8px!important;
 }
 
 </style>
