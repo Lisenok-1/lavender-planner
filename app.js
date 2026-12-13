@@ -135,14 +135,13 @@ function bind(){
   $("calAdd").onclick=()=>openEventForm();
   $("calendarForm").onsubmit=eventSubmit;
   $("eventCancel").onclick=()=>{$("calendarForm").hidden=true;eventEditing=null};
-  $("dayTasks").onclick=eventAction;
-  $("dayTasks").addEventListener("click",eventAction,true);
+   $("dayTasks").addEventListener("click",eventAction);
   $("cancel").onclick=()=>{$("taskForm").hidden=true;editing=null};
   $("taskForm").onsubmit=taskSubmit;
   $("addSubtask").onclick=addSubtaskInput;
   $("subtaskInputs").onclick=e=>{let b=e.target.closest(".remove-subtask");if(b)b.closest(".subtask-input-row").remove()};
   $("taskList").onclick=taskAction;$("taskList").onchange=taskAction;
-  $("dayTasks").onclick=eventAction;
+
   $("prev").onclick=()=>{month.setMonth(month.getMonth()-1);renderCalendar()};
   $("next").onclick=()=>{month.setMonth(month.getMonth()+1);renderCalendar()};
   $("days").onclick=e=>{let b=e.target.closest("[data-date]");if(b){calendarSelected=b.dataset.date;renderCalendar()}};
