@@ -620,3 +620,7 @@ body{background:var(--bg);font-family:"Comic Neue","Trebuchet MS",system-ui,sans
     font-size:16px!important;
   }
 }
+
+
+/* Calendar event rows: do not repeat the selected date under each title */
+#dayTasks .taskbody .meta span{display:none!important}
