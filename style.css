@@ -562,3 +562,61 @@ body{background:var(--bg);font-family:"Comic Neue","Trebuchet MS",system-ui,sans
   #taskList .task{padding:15px 0!important;gap:9px!important}
   #taskList .taskbody{padding:4px 6px!important}
 }
+
+
+/* Prevent native date/time controls from overflowing forms on iOS */
+.form,
+.card.form,
+#taskForm,
+#calendarForm{
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+}
+.form label{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+}
+.form input,
+.form textarea,
+.form select,
+#taskForm input,
+#taskForm textarea,
+#calendarForm input,
+#calendarForm textarea{
+  box-sizing:border-box!important;
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+}
+#taskForm input[type="date"],
+#calendarForm input[type="date"],
+#calendarForm input[type="time"]{
+  -webkit-appearance:none;
+  appearance:none;
+  min-height:48px;
+  padding:10px 12px!important;
+  font:inherit!important;
+  overflow:hidden;
+}
+@media(max-width:600px){
+  #taskForm.card.form,
+  #calendarForm.card.form{
+    width:100%!important;
+    max-width:100%!important;
+    padding:14px!important;
+    overflow:hidden!important;
+  }
+  #taskForm input[type="date"],
+  #calendarForm input[type="date"],
+  #calendarForm input[type="time"]{
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    font-size:16px!important;
+  }
+}
