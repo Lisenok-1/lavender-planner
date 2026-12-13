@@ -44,3 +44,35 @@ alter publication supabase_realtime add table public.planner_calendar_events;
 
 -- Выполнить один раз в Supabase SQL Editor для включения подзадач.
 alter table public.planner_tasks add column if not exists subtasks jsonb not null default '[]'::jsonb;
+
+
+-- Повторно применяемые права для календарных событий.
+-- Если таблицы нет, этот блок создаст её; затем включит доступ для вошедшего пользователя.
+create table if not exists public.planner_calendar_events (
+ id uuid primary key default gen_random_uuid(),
+ user_id uuid not null references auth.users(id) on delete cascade,
+ title text not null,
+ date date not null,
+ time time,
+ note text not null default '',
+ created_at timestamptz not null default now()
+);
+alter table public.planner_calendar_events enable row level security;
+drop policy if exists "own calendar events" on public.planner_calendar_events;
+create policy "own calendar events" on public.planner_calendar_events
+ for all to authenticated
+ using (auth.uid() = user_id)
+ with check (auth.uid() = user_id);
+grant select, insert, update, delete on public.planner_calendar_events to authenticated;
+do $$
+begin
+ if not exists (
+   select 1 from pg_publication_tables
+   where pubname = 'supabase_realtime'
+     and schemaname = 'public'
+     and tablename = 'planner_calendar_events'
+ ) then
+   alter publication supabase_realtime add table public.planner_calendar_events;
+ end if;
+end $$;
+notify pgrst, 'reload schema';
