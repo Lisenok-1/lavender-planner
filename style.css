@@ -480,3 +480,7 @@ body{background:var(--bg);font-family:"Comic Neue","Trebuchet MS",system-ui,sans
   #taskList .task-date{top:10px;right:11px;font-size:10px}
   #taskList .taskname{padding-right:76px}
 }
+
+
+/* The weekly day cards are intentionally removed from the tasks screen. */
+#weekStrip,.week-strip{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;max-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
