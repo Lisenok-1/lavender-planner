@@ -514,3 +514,51 @@ body{background:var(--bg);font-family:"Comic Neue","Trebuchet MS",system-ui,sans
   #taskList .taskbody{padding:4px 6px!important}
   #taskList .task:last-child{border-bottom:0!important}
 }
+
+
+/* Definitive flat task rows */
+#taskList.card,
+#taskList.task-list,
+#taskList{
+  display:block!important;
+  background:none!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+}
+#taskList .task,
+#taskList .taskbody{
+  background:none!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+#taskList .task{
+  display:flex!important;
+  align-items:center!important;
+  min-height:0!important;
+  height:auto!important;
+  margin:0!important;
+  padding:18px 0!important;
+  border-bottom:1px solid var(--line)!important;
+  gap:12px!important;
+}
+#taskList .task:last-child{border-bottom:0!important}
+#taskList .task::before{display:none!important;content:none!important}
+#taskList .taskbody{
+  flex:1 1 auto!important;
+  min-width:0!important;
+  min-height:0!important;
+  padding:4px 8px!important;
+}
+@media(max-width:600px){
+  #taskList .task{padding:15px 0!important;gap:9px!important}
+  #taskList .taskbody{padding:4px 6px!important}
+}
