@@ -134,7 +134,36 @@ function renderSubtaskInputs(a=[]){$("subtaskInputs").innerHTML=a.map(s=>subtask
 function addSubtaskInput(){$("subtaskInputs").insertAdjacentHTML("beforeend",subtaskInputHTML());$("subtaskInputs").lastElementChild.querySelector("input").focus()}
 async function taskSubmit(e){e.preventDefault();let old=editing?tasks.find(t=>t.id===editing):null;let prev=Array.isArray(old?.subtasks)?old.subtasks:[];let subtasks=[...$("subtaskInputs").querySelectorAll(".subtask-input-row")].map((r,i)=>({title:r.querySelector("input").value.trim(),done:!!prev[i]?.done})).filter(s=>s.title);let p={title:$("title").value.trim(),date:$("date").value,note:$("note").value.trim(),subtasks,done:false};if(!p.title||!p.date)return;if(await save("planner_tasks",p,editing)){$("taskForm").hidden=true;editing=null;await refreshTasks();toast("Задача сохранена 💜");if(p.reminder)remind(p)}}
 function remind(t){if(!("Notification"in window))return;Notification.requestPermission().then(p=>{let ms=new Date(t.date+"T"+t.time).getTime()-Date.now();if(p==="granted"&&t.time&&t.date===today()&&ms>0&&ms<86400000)setTimeout(()=>new Notification("Напоминание: "+t.title),ms);else if(p!=="granted")toast("Разреши уведомления в браузере.")})}
-async function taskAction(e){let b=e.target.closest("[data-act]");if(!b)return;let t=tasks.find(x=>x.id===b.dataset.id);if(!t)return;if(b.dataset.act==="edit"){openForm(t);return}if(b.dataset.act==="delete"){if(confirm("Удалить задачу?")&&await del("planner_tasks",t.id))await refreshTasks();return}if(b.dataset.act==="toggle"&&await save("planner_tasks",{done:b.checked},t.id)){await refreshTasks();return}if(b.dataset.act==="subtask"){let a=Array.isArray(t.subtasks)?[...t.subtasks]:[],i=Number(b.dataset.index);if(!a[i])return;a[i]={...a[i],done:b.checked};if(await save("planner_tasks",{subtasks:a},t.id))await refreshTasks()}}
+async function taskAction(e){
+  const b=e.target.closest("[data-act]");
+  if(!b)return;
+  const action=b.dataset.act;
+  // Buttons react to clicks; checkboxes react only to changes.
+  if((action==="edit"||action==="delete")&&e.type!=="click")return;
+  if((action==="toggle"||action==="subtask")&&e.type!=="change")return;
+  if(b.disabled)return;
+  const t=tasks.find(x=>x.id===b.dataset.id);
+  if(!t)return;
+  if(action==="edit"){openForm(t);return}
+  if(action==="delete"){
+    if(confirm("Удалить задачу?")&&await del("planner_tasks",t.id))await refreshTasks();
+    return;
+  }
+  b.disabled=true;
+  try{
+    if(action==="toggle"){
+      if(await save("planner_tasks",{done:b.checked},t.id))await refreshTasks();
+      else b.checked=!b.checked;
+    }else if(action==="subtask"){
+      const a=Array.isArray(t.subtasks)?[...t.subtasks]:[];
+      const i=Number(b.dataset.index);
+      if(!a[i])return;
+      a[i]={...a[i],done:b.checked};
+      if(await save("planner_tasks",{subtasks:a},t.id))await refreshTasks();
+      else b.checked=!b.checked;
+    }
+  }finally{b.disabled=false}
+}
 function eventHTML(t){return '<div class="task"><div class="taskbody"><div class="taskname">'+esc(t.title)+'</div><div class="meta">'+(t.time?"◷ "+esc(t.time):"")+'</div>'+(t.note?'<p class="muted">'+esc(t.note)+'</p>':"")+'</div><div class="taskactions"><button type="button" data-event-act="edit" data-id="'+t.id+'">✎</button><button type="button" data-event-act="delete" data-id="'+t.id+'">×</button></div></div>'}
 function openEventForm(t){eventEditing=t?.id||null;$("calendarForm").querySelector("h3").textContent=t?"Изменить событие":"Новое событие";$("eventTitle").value=t?.title||"";$("eventDate").value=t?.date||calendarSelected;$("eventTime").value=t?.time||"";$("eventNote").value=t?.note||"";$("calendarForm").hidden=false;$("eventTitle").focus()}
 async function eventSubmit(e){e.preventDefault();let p={title:$("eventTitle").value.trim(),date:$("eventDate").value,time:$("eventTime").value||null,note:$("eventNote").value.trim()};if(!p.title||!p.date)return;if(await save("planner_calendar_events",p,eventEditing)){$("calendarForm").hidden=true;calendarSelected=p.date;eventEditing=null;await refreshEvents();toast("Событие сохранено")}}
