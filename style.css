@@ -21,7 +21,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}.bottom-
 /* Экран входа — повторяем композицию из макета */
 body:has(#login:not([hidden])) {
   min-height:100svh;
-  background:#8eb8d4 url("https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1400&q=88") center / cover fixed no-repeat;
+  background:#8eb8d4 url("./login-kittens.webp") center center / cover no-repeat;
   color:#fff;
 }
 body:has(#login:not([hidden])) .app {
