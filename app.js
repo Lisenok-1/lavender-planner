@@ -47,13 +47,37 @@ async function auth(){
       button.disabled=false;button.textContent="Продолжить с Google";
     }
   };
-  $("signout").onclick=()=>db.auth.signOut();
-  db.auth.onAuthStateChange((_e,s)=>{user=s?.user||null;showAuth();if(user)load()});
+  $("signout").onclick=async()=>{
+    try{
+      const client=await ensureSupabase();
+      const {error}=await client.auth.signOut();
+      if(error)throw error;
+    }catch(error){
+      console.error("Sign-out error:",error);
+      toast("Не удалось выйти из аккаунта: "+(error?.message||String(error)));
+    }
+  };
   try{
     const client=await ensureSupabase();
+    client.auth.onAuthStateChange((_e,s)=>{
+      const previousUserId=user?.id;
+      user=s?.user||null;
+      showAuth();
+      if(!user){
+        if(channel){client.removeChannel(channel);channel=null}
+        tasks=[];events=[];sessions=[];
+      }else if(user.id!==previousUserId){
+        // Do not await database requests inside the auth callback.
+        setTimeout(()=>load(),0);
+      }
+    });
     const {data:{session},error}=await client.auth.getSession();
     if(error)throw error;
-    user=session?.user||null;showAuth();if(user)await load();
+    if(user?.id!==session?.user?.id){
+      user=session?.user||null;
+      showAuth();
+      if(user)await load();
+    }
   }catch(error){
     console.error("Supabase initialization error:",error);
     $("authmsg").textContent="Не удалось подключиться к Supabase: "+(error?.message||String(error));
