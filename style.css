@@ -624,3 +624,47 @@ body{background:var(--bg);font-family:"Comic Neue","Trebuchet MS",system-ui,sans
 
 /* Calendar event rows: do not repeat the selected date under each title */
 #dayTasks .taskbody .meta span{display:none!important}
+
+/* MeowToDo visual polish — calm, soft, mobile-first */
+body:not(:has(#login:not([hidden]))){background:var(--bg);-webkit-font-smoothing:antialiased}
+#app .planner-header{margin-bottom:26px;gap:12px}
+#app .planner-logo{font-size:clamp(25px,5vw,34px);letter-spacing:-1.3px}
+#app .sync-label{font-size:11px;max-width:145px;overflow:hidden;text-overflow:ellipsis}
+#app .tasks-heading{margin-bottom:16px;justify-content:flex-start;gap:12px}
+#app .tasks-heading h2{margin-right:auto;font-size:clamp(28px,6vw,36px);font-weight:700;letter-spacing:-.7px}
+#app .plus-shortcut,#app .calendar-shortcut{width:44px;height:44px;min-width:44px;border-radius:15px;display:grid;place-items:center;transition:background .2s,transform .2s}
+#app .plus-shortcut{background:var(--accent);color:white;box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 15%,transparent)}
+#app .calendar-shortcut{background:var(--pale);color:var(--accent-dark)}
+#app .plus-shortcut:active,#app .calendar-shortcut:active{transform:scale(.95)}
+#app .plus-shortcut svg,#app .calendar-shortcut svg{width:26px;height:26px}
+#app #taskList .task{padding:17px 3px!important;gap:12px!important;border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent)!important}
+#app #taskList .taskbody{padding:4px 8px!important}
+#app #taskList .taskname{font-size:clamp(15px,3.8vw,18px);font-weight:600;line-height:1.45;letter-spacing:-.15px}
+#app #taskList .meta{font-size:12px;margin-top:5px;color:var(--muted)}
+#app #taskList .task-date{font-size:11px;color:var(--muted)}
+#app .card:not(#taskList),#app .stat-card{border:1px solid color-mix(in srgb,var(--line) 75%,white);border-radius:22px;box-shadow:0 5px 22px rgba(20,55,35,.035)}
+#app .primary,#app .secondary{min-height:44px;border-radius:14px}
+#app input:not([type=checkbox]),#app textarea,#app select{border-radius:13px}
+#app .bottom-nav{width:min(calc(100% - 28px),560px);bottom:max(10px,env(safe-area-inset-bottom));padding:10px 12px;border:1px solid color-mix(in srgb,var(--line) 78%,white);border-radius:26px;background:color-mix(in srgb,var(--card) 94%,white);box-shadow:0 8px 32px rgba(24,56,40,.12);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);overflow:visible}
+#app .nav-item{min-height:58px;padding:8px 4px;border-radius:17px;gap:4px;transition:background .18s,color .18s}
+#app .nav-item svg{width:25px;height:25px;flex:none}
+#app .nav-item small{font-size:11px;font-weight:600;line-height:1.15}
+#app .nav-item.active{background:var(--pale);color:var(--accent-dark)}
+#app .nav-peek-cat{width:84px;height:58px;top:-40px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.12))}
+#app .stats{gap:10px}
+#app .stat-card{padding:16px 12px}
+#app .stat-card strong{font-size:clamp(22px,5vw,30px)}
+#app .calendar-card{padding:16px}
+#app .day{min-height:43px}
+#app .nav-item:focus-visible,#app button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:520px){
+  #app .planner-header{margin-bottom:25px}
+  #app .header-right{gap:5px}
+  #app .sync-label{font-size:10px;max-width:90px}
+  #app .bottom-nav{width:calc(100% - 22px);bottom:max(7px,env(safe-area-inset-bottom));padding:8px 9px}
+  #app .nav-item{min-height:56px}
+  #app .nav-peek-cat{width:78px;height:54px;top:-37px}
+  #app .tasks-heading{gap:9px}
+  #app .plus-shortcut,#app .calendar-shortcut{width:41px;height:41px;min-width:41px}
+}
+@media(prefers-reduced-motion:reduce){#app .nav-item,#app .plus-shortcut,#app .calendar-shortcut{transition:none}}
