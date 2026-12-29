@@ -27,7 +27,6 @@ function toast(s){$("toast").textContent=s;$("toast").hidden=false;clearTimeout(
 function status(s){const el=$("sync");if(el)el.textContent=s}
 function showAuth(){$("login").hidden=!!user;$("app").hidden=!user;$("email").textContent=user?.email||""}
 async function auth(){
-  bind();
   $("signin").onclick=async()=>{
     const button=$("signin"),msg=$("authmsg");
     button.disabled=true;button.textContent="Переход к Google…";msg.textContent="Открываем страницу входа…";
@@ -45,6 +44,7 @@ async function auth(){
       button.disabled=false;button.textContent="Продолжить с Google";
     }
   };
+  try{bind()}catch(error){console.error("Planner UI initialization:",error)}
   $("signout").onclick=async()=>{
     try{
       const client=await ensureSupabase();
@@ -159,7 +159,9 @@ async function taskAction(e){
   if(b.disabled)return;
   const t=tasks.find(x=>x.id===b.dataset.id);
   if(!t)return;
-  if(action==="expand"){expandedTaskId=String(expandedTaskId)===String(t.id)?null:t.id;renderTasks();return}\n  if(action==="edit"){openForm(t);return}\n  if(action==="complete"){if(await save("planner_tasks",{done:true},t.id)){expandedTaskId=null;await refreshTasks()}return}
+  if(action==="expand"){expandedTaskId=String(expandedTaskId)===String(t.id)?null:t.id;renderTasks();return}
+  if(action==="edit"){openForm(t);return}
+  if(action==="complete"){if(await save("planner_tasks",{done:true},t.id)){expandedTaskId=null;await refreshTasks()}return}
   if(action==="delete"){
     if(confirm("Удалить задачу?")&&await del("planner_tasks",t.id))await refreshTasks();
     return;
@@ -195,7 +197,9 @@ function bind(){
   document.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>{setTheme(b.dataset.theme);document.querySelector(".theme-menu").classList.remove("open")});
   $("add").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();document.querySelector(".theme-menu")?.classList.remove("open");const panel=$("taskMiniCalendar");panel.hidden=!panel.hidden;if(!panel.hidden){miniMonth=new Date(selected+"T12:00:00");renderMiniCalendar()}});
   $("addTask").onclick=()=>openForm();
-  $("floatingAddTask").onclick=()=>{openForm();$("taskForm").scrollIntoView({behavior:"smooth",block:"start"})};\n  const search=$("taskSearch");if(search)search.addEventListener("input",()=>{taskSearchQuery=search.value.trim().toLocaleLowerCase("ru");renderTasks()});\n  const searchToggle=$("taskSearchToggle");if(searchToggle)searchToggle.onclick=()=>{const field=$("taskSearch");field.hidden=!field.hidden;if(!field.hidden)field.focus();else{field.value="";taskSearchQuery="";renderTasks()}};
+  $("floatingAddTask").onclick=()=>{openForm();$("taskForm").scrollIntoView({behavior:"smooth",block:"start"})};
+  const search=$("taskSearch");if(search)search.addEventListener("input",()=>{taskSearchQuery=search.value.trim().toLocaleLowerCase("ru");renderTasks()});
+  const searchToggle=$("taskSearchToggle");if(searchToggle)searchToggle.onclick=()=>{const field=$("taskSearch");field.hidden=!field.hidden;if(!field.hidden)field.focus();else{field.value="";taskSearchQuery="";renderTasks()}};
   const moon=document.querySelector(".moon-button");moon.onclick=e=>{e.stopPropagation();$("taskMiniCalendar").hidden=true;document.querySelector(".theme-menu").classList.toggle("open")};
   $("miniPrev").onclick=()=>{miniMonth.setMonth(miniMonth.getMonth()-1);renderMiniCalendar()};
   $("miniNext").onclick=()=>{miniMonth.setMonth(miniMonth.getMonth()+1);renderMiniCalendar()};
