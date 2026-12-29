@@ -699,3 +699,19 @@ body:not(:has(#login:not([hidden]))){background:var(--bg);-webkit-font-smoothing
 #app #tasks .floating-add-task:active{transform:scale(.96)}
 #app #tasks .bottom-nav{background:var(--card)}
 @media(max-width:520px){.task-search-row{top:73px;right:75px}#app #tasks .floating-add-task{right:22px;bottom:110px;width:60px;height:60px}#app #taskList .task-expanded-panel{margin-left:-30px}}
+
+/* Compact reference layout, theme-aware */
+#app #taskList .task.expanded{background:var(--card);border:1px solid var(--line)!important;border-radius:20px;padding:13px 15px 6px!important;margin:6px 0 10px;box-shadow:0 3px 14px rgba(0,0,0,.035)}
+#app #taskList .task-expanded-panel{background:transparent;border:0;border-radius:0;margin:8px 0 0!important;padding:0;box-shadow:none}
+#app #taskList .inline-detail{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid var(--line);color:var(--muted);padding:12px 0;font:inherit;font-size:15px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere}
+#app #taskList .inline-detail span:first-child{font-size:21px;flex:none;width:24px;text-align:center}
+#app #taskList .task-detail-actions{margin-top:0;border-color:var(--line)}
+#app #taskList .task-detail-actions button{color:var(--ink);border-color:var(--line);font-size:11px;padding:9px 3px 5px}
+#app #taskList .task-detail-actions svg{width:24px;height:24px}
+#app #taskList .task-subtask{padding:7px 0}
+#app #tasks .floating-add-task{background:var(--accent);border-color:var(--accent);box-shadow:0 4px 14px rgba(0,0,0,.09);right:max(22px,calc((100vw - 720px)/2));bottom:104px;width:54px;height:54px;font-size:34px}
+#app .bottom-nav{width:min(calc(100% - 28px),440px)!important;padding:6px 8px!important;border-radius:32px!important;box-shadow:0 4px 18px rgba(0,0,0,.07)!important}
+#app .nav-item{min-height:48px!important;padding:5px 4px!important;border-radius:25px!important}
+#app .nav-item svg{width:26px!important;height:26px!important}
+#app .nav-item small{font-size:11px!important}
+@media(max-width:520px){#app #tasks .floating-add-task{right:20px;bottom:102px}}
