@@ -33,12 +33,10 @@ async function auth(){
     button.disabled=true;button.textContent="Переход к Google…";msg.textContent="Открываем страницу входа…";
     try{
       const email=$( "loginEmail" ).value.trim();
-      if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-        msg.textContent="Введите корректный адрес электронной почты.";
-        button.disabled=false;button.textContent="Продолжить с Google";return;
-      }
       const client=await ensureSupabase();
-      const {error}=await client.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname,queryParams:{login_hint:email}}});
+      const options={redirectTo:location.origin+location.pathname};
+      if(email && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))options.queryParams={login_hint:email};
+      const {error}=await client.auth.signInWithOAuth({provider:"google",options});
       if(error)throw error;
       msg.textContent="Если переход не начался, проверь настройки Google в Supabase.";
     }catch(error){
