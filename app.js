@@ -196,7 +196,8 @@ function bind(){
   document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>page(b.dataset.page));
   document.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>{setTheme(b.dataset.theme);document.querySelector(".theme-menu").classList.remove("open")});
   $("add").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();document.querySelector(".theme-menu")?.classList.remove("open");const panel=$("taskMiniCalendar");panel.hidden=!panel.hidden;if(!panel.hidden){miniMonth=new Date(selected+"T12:00:00");renderMiniCalendar()}});
-  $("addTask").onclick=()=>openForm();\n  const search=$("taskSearch");if(search)search.addEventListener("input",()=>{taskSearchQuery=search.value.trim().toLocaleLowerCase("ru");renderTasks()});\n  const searchToggle=$("taskSearchToggle");if(searchToggle)searchToggle.onclick=()=>{const field=$("taskSearch");field.hidden=!field.hidden;if(!field.hidden)field.focus();else{field.value="";taskSearchQuery="";renderTasks()}};
+  $("addTask").onclick=()=>openForm();
+  $("floatingAddTask").onclick=()=>{openForm();$("taskForm").scrollIntoView({behavior:"smooth",block:"start"})};\n  const search=$("taskSearch");if(search)search.addEventListener("input",()=>{taskSearchQuery=search.value.trim().toLocaleLowerCase("ru");renderTasks()});\n  const searchToggle=$("taskSearchToggle");if(searchToggle)searchToggle.onclick=()=>{const field=$("taskSearch");field.hidden=!field.hidden;if(!field.hidden)field.focus();else{field.value="";taskSearchQuery="";renderTasks()}};
   const moon=document.querySelector(".moon-button");moon.onclick=e=>{e.stopPropagation();$("taskMiniCalendar").hidden=true;document.querySelector(".theme-menu").classList.toggle("open")};
   $("miniPrev").onclick=()=>{miniMonth.setMonth(miniMonth.getMonth()-1);renderMiniCalendar()};
   $("miniNext").onclick=()=>{miniMonth.setMonth(miniMonth.getMonth()+1);renderMiniCalendar()};
