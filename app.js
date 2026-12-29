@@ -116,19 +116,18 @@ let expandedTaskId=null;
 let taskSearchQuery="";
 function taskHTML(t){
  const subs=Array.isArray(t.subtasks)?t.subtasks:[];
- const expanded=String(expandedTaskId)===String(t.id);
+ const expanded=String(expandedTaskId)===String(t.id), id=esc(t.id);
  const dateLabel=t.date?new Date(t.date+"T12:00:00").toLocaleDateString("ru-RU",{day:"numeric",month:"short",year:"numeric"}):"";
- const completed=subs.filter(x=>x.done).length;
- return '<div class="task'+(expanded?' expanded':'')+'" data-task-row="'+t.id+'">'+
- '<input type="checkbox" data-act="toggle" data-id="'+t.id+'" aria-label="Завершить задачу">'+
- '<div class="taskbody"><button type="button" class="task-title-button" data-act="expand" data-id="'+t.id+'" aria-expanded="'+expanded+'">'+esc(t.title)+'</button>'+
- '<div class="task-summary">'+(dateLabel?'<span>'+dateLabel+'</span>':'')+(subs.length?'<span>'+completed+'/'+subs.length+' подзадач</span>':'')+'</div>'+
- (expanded?'<div class="task-expanded-panel">'+
- '<div class="task-detail-label">Описание</div><div class="task-description">'+(t.note?esc(t.note):'Нет описания')+'</div>'+
- '<div class="task-detail-label">Подзадачи</div>'+
- (subs.length?'<div class="task-subtasks">'+subs.map((sub,i)=>'<label class="task-subtask '+(sub.done?'done':'')+'"><input type="checkbox" data-act="subtask" data-id="'+t.id+'" data-index="'+i+'" '+(sub.done?'checked':'')+'><span>'+esc(sub.title)+'</span></label>').join('')+'</div>':'<p class="task-empty-detail">Пока нет подзадач</p>')+
- '<div class="task-detail-actions"><button type="button" data-act="delete" data-id="'+t.id+'"><span>♧</span>Удалить</button><button type="button" data-act="edit" data-id="'+t.id+'"><span>✎</span>Изменить</button><button type="button" data-act="complete" data-id="'+t.id+'"><span>✓</span>Выполнено</button></div></div>':'')+
- '</div></div>';
+ const icons={delete:'<path d="M3 6h18M8 6V3h8v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>',edit:'<path d="M12 5H5v14h14v-7M10 14l2-5 8-7 3 3-8 8z"/>',complete:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/>'};
+ const action=(act,label)=>'<button type="button" data-act="'+act+'" data-id="'+id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[act]+'</svg>'+label+'</button>';
+ const title='<button type="button" class="task-title-button" data-act="expand" data-id="'+id+'" aria-expanded="'+expanded+'">'+esc(t.title)+'</button>';
+ const summary='<div class="task-summary">'+(dateLabel?'<span>'+dateLabel+'</span>':'')+(subs.length?'<span>'+subs.filter(x=>x.done).length+'/'+subs.length+'</span>':'')+'</div>';
+ if(!expanded)return '<div class="task"><input type="checkbox" data-act="toggle" data-id="'+id+'" aria-label="Завершить задачу"><div class="taskbody">'+title+summary+'</div></div>';
+ return '<div class="task expanded"><div class="taskbody">'+title+summary+
+ '<div class="task-expanded-panel"><button type="button" class="inline-detail" data-act="note" data-id="'+id+'"><span aria-hidden="true">▤</span><span>'+ (t.note?esc(t.note):'Добавить описание')+'</span></button>'+
+ subs.map((sub,i)=>'<label class="task-subtask '+(sub.done?'done':'')+'"><input type="checkbox" data-act="subtask" data-id="'+id+'" data-index="'+i+'" '+(sub.done?'checked':'')+'><span>'+esc(sub.title)+'</span></label>').join('')+
+ '<button type="button" class="inline-detail" data-act="addsub" data-id="'+id+'"><span aria-hidden="true">○</span><span>Добавить подзадачу</span></button>'+
+ '<div class="task-detail-actions">'+action('delete','Удалить')+action('edit','Изменить')+action('complete','Выполнено')+'</div></div></div></div>';
 }
 function renderMiniCalendar(){
   const y=miniMonth.getFullYear(),m=miniMonth.getMonth(),offset=(new Date(y,m,1).getDay()+6)%7,total=new Date(y,m+1,0).getDate();
@@ -160,8 +159,10 @@ async function taskAction(e){
   const t=tasks.find(x=>x.id===b.dataset.id);
   if(!t)return;
   if(action==="expand"){expandedTaskId=String(expandedTaskId)===String(t.id)?null:t.id;renderTasks();return}
+  if(action==="note"&&e.type==="click"){openForm(t);$("note").focus();return}
+  if(action==="addsub"&&e.type==="click"){openForm(t);addSubtaskInput();return}
   if(action==="edit"){openForm(t);return}
-  if(action==="complete"){if(await save("planner_tasks",{done:true},t.id)){expandedTaskId=null;await refreshTasks()}return}
+  if(action==="complete"){b.disabled=true;if(await save("planner_tasks",{done:true},t.id)){expandedTaskId=null;await refreshTasks()}else b.disabled=false;return}
   if(action==="delete"){
     if(confirm("Удалить задачу?")&&await del("planner_tasks",t.id))await refreshTasks();
     return;
@@ -197,7 +198,7 @@ function bind(){
   document.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>{setTheme(b.dataset.theme);document.querySelector(".theme-menu").classList.remove("open")});
   $("add").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();document.querySelector(".theme-menu")?.classList.remove("open");const panel=$("taskMiniCalendar");panel.hidden=!panel.hidden;if(!panel.hidden){miniMonth=new Date(selected+"T12:00:00");renderMiniCalendar()}});
   $("addTask").onclick=()=>openForm();
-  $("floatingAddTask").onclick=()=>{openForm();$("taskForm").scrollIntoView({behavior:"smooth",block:"start"})};
+  if($("floatingAddTask"))$("floatingAddTask").onclick=()=>{openForm();$("taskForm").scrollIntoView({behavior:"smooth",block:"start"})};
   const search=$("taskSearch");if(search)search.addEventListener("input",()=>{taskSearchQuery=search.value.trim().toLocaleLowerCase("ru");renderTasks()});
   const searchToggle=$("taskSearchToggle");if(searchToggle)searchToggle.onclick=()=>{const field=$("taskSearch");field.hidden=!field.hidden;if(!field.hidden)field.focus();else{field.value="";taskSearchQuery="";renderTasks()}};
   const moon=document.querySelector(".moon-button");moon.onclick=e=>{e.stopPropagation();$("taskMiniCalendar").hidden=true;document.querySelector(".theme-menu").classList.toggle("open")};
