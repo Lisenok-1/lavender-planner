@@ -102,6 +102,8 @@
   padding:4px 8px!important;
 }
 
+.nav-peek-cat{position:absolute;width:92px;height:63px;left:50%;top:-43px;transform:translateX(-50%);pointer-events:none;z-index:2;filter:drop-shadow(0 2px 1px rgba(0,0,0,.08))}
+@media(max-width:430px){.nav-peek-cat{width:82px;height:57px;top:-39px}}
 </style>
 <title>MeowToDo — планировщик</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2'"></script>
@@ -153,6 +155,15 @@
   <section id="calendar" class="page" hidden><div class="section-head"><h2>Мой календарь</h2><button id="calAdd" class="primary">＋ Событие</button></div><div class="card calendar-card"><div class="between"><button id="prev" class="round-btn">‹</button><b id="month"></b><button id="next" class="round-btn">›</button></div><div class="cal weekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div id="days" class="cal"></div></div><div class="card"><h3 id="dayTitle"></h3><div id="dayTasks"></div></div><form id="calendarForm" class="card form" hidden><h3>Новое событие</h3><input id="eventTitle" placeholder="Название события" maxlength="120" required><label>Дата<input id="eventDate" type="date" required></label><label>Время<input id="eventTime" type="time"></label><label>Описание<textarea id="eventNote" rows="3" placeholder="Описание"></textarea></label><div class="actions"><button class="primary">Сохранить</button><button type="button" id="eventCancel" class="secondary">Отмена</button></div></form></section>
   <section id="stats" class="page" hidden><h2>Мои достижения ✨</h2><div class="stats"><div class="stat-card"><small>Выполнено задач</small><strong id="doneStat">0</strong></div><div class="stat-card"><small>Всего задач</small><strong id="totalStat">0</strong></div><div class="stat-card"><small>Минут учёбы</small><strong id="minutesStat">0</strong></div></div><div class="card"><h3>Активность за 7 дней</h3><div id="weekly" class="weekly"></div></div></section>
 <nav class="bottom-nav" aria-label="Основная навигация">
+    <svg class="nav-peek-cat" viewBox="0 0 110 75" aria-hidden="true" focusable="false">
+      <path d="M22 44 24 10 43 23Q55 18 67 23L87 10 89 44Q93 56 83 63H28Q18 57 22 44Z" fill="#111411"/>
+      <path d="M24 10 41 25 25 31ZM87 10 69 25 86 31Z" fill="#111411"/>
+      <ellipse cx="43" cy="43" rx="5.5" ry="7" fill="#b7c58c"/><ellipse cx="67" cy="43" rx="5.5" ry="7" fill="#b7c58c"/>
+      <ellipse cx="44" cy="44" rx="2" ry="5" fill="#111411"/><ellipse cx="66" cy="44" rx="2" ry="5" fill="#111411"/>
+      <path d="m52 54 3 2 3-2" fill="none" stroke="#b7a99a" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M13 57Q10 51 15 49L28 47Q35 48 36 56L35 65Q24 70 15 65ZM74 56Q75 48 83 47L95 49Q100 51 97 57L95 65Q86 70 75 65Z" fill="#111411"/>
+      <path d="M18 61q7 3 14 0M78 61q7 3 14 0" fill="none" stroke="#343a33" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
     <button class="nav-item active" data-page="tasks">
       <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="10" width="44" height="44" rx="8"/><path d="m20 32 8 8 17-19"/></svg><small>Задачи</small>
     </button>
