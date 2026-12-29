@@ -668,3 +668,34 @@ body:not(:has(#login:not([hidden]))){background:var(--bg);-webkit-font-smoothing
   #app .plus-shortcut,#app .calendar-shortcut{width:41px;height:41px;min-width:41px}
 }
 @media(prefers-reduced-motion:reduce){#app .nav-item,#app .plus-shortcut,#app .calendar-shortcut{transition:none}}
+
+/* Reference-inspired clean task screen */
+#app #tasks .tasks-heading{position:relative;margin:8px 0 14px;gap:8px}
+#app #tasks .tasks-heading h2{color:var(--ink);font-weight:800;font-size:clamp(29px,7vw,37px)}
+.heading-chevron{font-size:.7em;font-weight:400;vertical-align:3px}
+#app #tasks .tasks-heading .plus-shortcut{display:none}
+#app #tasks .tasks-heading .calendar-shortcut{width:42px;height:42px;background:transparent}
+.task-search-row{position:absolute;right:82px;top:73px;z-index:4;display:flex;align-items:center;gap:7px}
+.task-search-toggle{border:1px solid var(--line);border-radius:50%;background:var(--card);width:43px;height:43px;font-size:30px;line-height:1;color:var(--ink);cursor:pointer}
+#taskSearch{width:min(42vw,210px);height:43px;background:white!important;border-radius:22px!important;padding:8px 12px!important;font-size:14px}
+#app #taskList .task{align-items:flex-start!important;padding:15px 0!important;gap:10px!important}
+#app #taskList .task>input[type=checkbox]{margin-top:5px!important;cursor:pointer}
+#app #taskList .taskbody{display:block!important;align-self:auto!important;padding:0!important;flex:1}
+#app #taskList .task-title-button{border:0;background:transparent;color:var(--ink);padding:0;text-align:left;cursor:pointer;font:italic 500 clamp(16px,4vw,20px)/1.4 "Trebuchet MS",system-ui,sans-serif;overflow-wrap:anywhere;width:100%}
+#app #taskList .task-summary{display:flex;gap:10px;color:var(--muted);font-size:11px;font-style:italic;margin-top:3px}
+#app #taskList .task-summary span+span::before{content:"|";margin-right:10px;color:var(--line)}
+#app #taskList .task.expanded{border-bottom-color:transparent!important}
+#app #taskList .task-expanded-panel{background:#fff;border:1px solid #e8eee8;border-radius:20px;margin:12px 0 3px -34px;padding:17px 16px 10px;box-shadow:0 6px 20px rgba(30,60,35,.07)}
+#app #taskList .task-detail-label{font-size:12px;color:var(--muted);margin:8px 0 5px}
+#app #taskList .task-description{font-size:14px;line-height:1.55;border-bottom:1px solid #edf0ed;padding:0 0 13px;white-space:pre-wrap;overflow-wrap:anywhere}
+#app #taskList .task-subtasks{margin:8px 0 12px}
+#app #taskList .task-subtask{min-height:34px;font-size:14px}
+#app #taskList .task-empty-detail{color:var(--muted);font-size:13px;margin:8px 0 16px}
+#app #taskList .task-detail-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #edf0ed;margin-top:10px}
+#app #taskList .task-detail-actions button{background:transparent;border:0;border-right:1px solid #edf0ed;padding:10px 3px 4px;color:#465148;display:flex;flex-direction:column;align-items:center;gap:2px;font:11px/1.3 inherit;cursor:pointer}
+#app #taskList .task-detail-actions button:last-child{border-right:0}
+#app #taskList .task-detail-actions button span{font-size:23px;line-height:1.1}
+#app #tasks .floating-add-task{position:fixed;z-index:9;right:max(22px,calc((100vw - 720px)/2));bottom:118px;width:62px;height:62px;border:1px solid #6caa56;border-radius:50%;background:#79b75f;color:white;font:300 40px/1 system-ui;box-shadow:0 5px 16px rgba(62,115,49,.16);cursor:pointer}
+#app #tasks .floating-add-task:active{transform:scale(.96)}
+#app #tasks .bottom-nav{background:var(--card)}
+@media(max-width:520px){.task-search-row{top:73px;right:75px}#app #tasks .floating-add-task{right:22px;bottom:110px;width:60px;height:60px}#app #taskList .task-expanded-panel{margin-left:-30px}}
